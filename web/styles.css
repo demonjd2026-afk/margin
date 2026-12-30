@@ -139,6 +139,9 @@ h1 .q{color:var(--clay)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .card-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;
   gap:18px;padding:clamp(20px,2.4vw,30px) clamp(20px,2.6vw,34px) 0}
+.dvia{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:650;color:var(--gold);margin-bottom:9px}
+.dvia::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
 .dname{font-size:clamp(23px,2.7vw,36px);font-weight:760;letter-spacing:-.028em}
 .dmeta{font-size:12.5px;color:var(--text-3);margin-top:7px}
 .badge{font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;

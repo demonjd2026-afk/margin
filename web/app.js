@@ -108,6 +108,7 @@
       <article class="card">
         <div class="card-top">
           <div>
+            ${d.via ? `<div class="dvia">${d.via} is a brand name — showing its active ingredient</div>` : ""}
             <div class="dname">${d.n}</div>
             <div class="dmeta">${commas(d.c)} Part D prescriptions · ${commas(d.f)} adverse-event reports${
               d.cap ? ` · median trial age limit ${d.cap}` : ""
