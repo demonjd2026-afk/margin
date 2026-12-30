@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+# Cached API responses: reproducible from the public sources, not source code.
+data/cache/
+data/*.log
+data/smoke.json

@@ -1,0 +1,9 @@
+[project]
+name = "margin"
+version = "0.1.0"
+description = "Who takes a drug, and who was it tested on?"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
