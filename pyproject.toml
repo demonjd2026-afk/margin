@@ -1,7 +1,7 @@
 [project]
 name = "margin"
 version = "1.0.0"
-description = "Who takes a drug, who was in its trials, and which criteria kept them out."
+description = "Who takes a drug, who was in its trials, and which criteria could exclude them."
 requires-python = ">=3.11"
 dependencies = ["fastapi", "uvicorn[standard]", "numpy", "onnxruntime", "tokenizers"]
 

@@ -76,7 +76,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Margin", version="1.0.0", lifespan=lifespan,
-              description="Who takes a drug, who was in its trials, and which criteria kept them out.",
+              description="Who takes a drug, who was in its trials, and which criteria could exclude them.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 
 

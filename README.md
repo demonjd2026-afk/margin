@@ -1,6 +1,6 @@
 # Margin
 
-**Who gets left out of drug trials, and which criteria keep them out.**
+**Who gets left out of drug trials, and which criteria could keep them out.**
 
 Older people take most medicines. Trials often test those medicines on younger
 people. Margin does two things about it:

@@ -6,16 +6,18 @@
 <title>Margin: who gets left out of drug trials</title>
 <meta name="description" content="Compare the people who take a medicine with the people it was tested on, and find the trial criteria that turn older adults away.">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=14">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<script src="theme.js?v=7"></script>
+<script src="theme.js?v=14"></script>
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
 
-<header class="bar">
+<header class="bar glass">
   <a class="brand" href="#/">
-    <img src="mark.svg" alt="" width="38" height="38">
+    <img src="mark.svg" alt="" width="42" height="42">
     <span><strong>Margin</strong><small>Who gets left out of drug trials</small></span>
   </a>
   <nav aria-label="Main">
@@ -23,31 +25,54 @@
     <a href="#/check" data-nav="check">Check a protocol</a>
     <a href="#/method" data-nav="method">Method</a>
   </nav>
-  <form class="find" id="find" role="search">
+  <div class="tools">
+  <button class="find" id="open" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" list="names" autocomplete="off" spellcheck="false" maxlength="80"
-           placeholder="Find a drug, by generic or brand name" aria-label="Find a drug">
-    <datalist id="names"></datalist>
-    <button>Find</button>
-  </form>
-  <button class="round" id="theme" aria-label="Switch between light and dark">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    <span>Find a drug or trial</span><kbd id="combo">Ctrl K</kbd>
   </button>
+  <button class="round" id="theme" aria-label="Switch between light and dark">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+  </button>
+  </div>
+  <i class="progress" aria-hidden="true"></i>
 </header>
 
 <main id="view" tabindex="-1"></main>
 
 <footer class="foot">
-  <p>Margin describes how trials were run. It isn't medical advice, and nothing here is a reason to stop or change a medicine.</p>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <span>Jayanth Dolai<small>Built by, on LinkedIn</small></span></a></li>
-    <li><a href="https://beyondtomorrowsummit.com/" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-11 4 6 2-3 7 8z"/><circle cx="17" cy="5" r="2"/></svg>
-      <span>BeyondTomorrow Summit<small>Chapter 02, Healthcare Tech</small></span></a></li>
-  </ul>
+  <div class="glass foot-in">
+    <section>
+      <h2>Built on public records</h2>
+      <ul class="sources">
+        <li><a href="https://meps.ahrq.gov/" target="_blank" rel="noopener noreferrer"><b>MEPS</b><span>Who takes each drug</span></a></li>
+        <li><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer"><b>ClinicalTrials.gov</b><span>Who took part, and the criteria</span></a></li>
+        <li><a href="https://open.fda.gov/" target="_blank" rel="noopener noreferrer"><b>openFDA and RxNorm</b><span>Brand names to ingredients</span></a></li>
+      </ul>
+    </section>
+    <section class="people">
+      <a href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>Jayanth Dolai<small>Built by, on LinkedIn</small></span></a>
+      <a href="https://beyondtomorrowsummit.com/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-11 4 6 2-3 7 8z"/><circle cx="17" cy="5" r="2"/></svg>
+        <span>BeyondTomorrow Summit<small>Chapter 02, Healthcare Tech</small></span></a>
+    </section>
+    <p>This describes how trials were run. It isn't medical advice, and nothing here is a reason to stop or change a medicine.</p>
+  </div>
 </footer>
-<script src="app.js?v=7" type="module"></script>
+
+<dialog id="palette" class="glass" aria-label="Find a drug or trial">
+  <form id="pform">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="pq" autocomplete="off" spellcheck="false" maxlength="80" role="combobox" aria-expanded="true"
+      aria-controls="plist" aria-label="Drug, brand or trial number" placeholder="Drug, brand or NCT number">
+    <button type="button" id="pclose">Close</button>
+  </form>
+  <ul id="plist" role="listbox" aria-label="Results"></ul>
+</dialog>
+
+<script src="field.js?v=14" type="module"></script>
+<script src="app.js?v=14" type="module"></script>
 </body>
 </html>
