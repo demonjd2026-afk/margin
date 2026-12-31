@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Margin — evidence coverage by drug</title>
 <meta name="description" content="Who a medicine was tested on, against who actually takes it. Built from Medicare Part D, ClinicalTrials.gov and openFDA.">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='none' stroke='%23d08a2c' stroke-width='2' stroke-dasharray='4 3'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%232e9fb8'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -15,18 +15,18 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <g id="mark">
     <rect x="2" y="2" width="28" height="28" rx="7" fill="none"
-          stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3"/>
+          stroke="var(--warn)" stroke-width="2.4" stroke-dasharray="4 3"/>
     <rect x="9" y="9" width="14" height="14" rx="4" fill="var(--accent)"/>
   </g>
 </defs></svg>
 
 <header class="topbar">
   <div class="brand">
-    <svg viewBox="0 0 32 32"><use href="#mark"/></svg>
-    <div>
-      <div class="bn">MARGIN</div>
-      <div class="bs">Evidence coverage by drug</div>
-    </div>
+    <span class="mk"><svg viewBox="0 0 32 32"><use href="#mark"/></svg></span>
+    <span>
+      <span class="bn">MARGIN</span>
+      <span class="bs">Evidence coverage by drug</span>
+    </span>
   </div>
 
   <div class="search">
@@ -35,13 +35,15 @@
     </svg>
     <input id="q" type="text" autocomplete="off" spellcheck="false"
            placeholder="Search any drug — generic or brand name" aria-label="Search a drug">
-    <kbd>↵</kbd>
+    <kbd>/</kbd>
   </div>
 
   <div class="tb-right">
-    <div class="status">
+    <div class="chip">
       <span class="dot"></span>
-      <span id="stat">Part D 2023 · <b id="nDrugs">—</b> indexed · live lookup on</span>
+      <span>Part D 2023</span><s>·</s>
+      <span><b id="nDrugs">—</b> indexed</span><s>·</s>
+      <span>live lookup on</span>
     </div>
     <button class="iconbtn" id="theme" title="Light or dark" aria-label="Switch theme">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
@@ -55,10 +57,8 @@
 
   <aside class="railpane">
     <div class="railhead">
-      <div class="railtitle">
-        <h2>Cohort</h2><span id="railCount">—</span>
-      </div>
-      <div class="filters">
+      <div class="railtitle"><h2>Cohort</h2><span id="railCount">—</span></div>
+      <div class="filters" role="group" aria-label="Sort the cohort">
         <button class="fbtn on" data-filter="gap">Widest gap</button>
         <button class="fbtn" data-filter="volume">Most used</button>
         <button class="fbtn" data-filter="covered">Best covered</button>
@@ -71,10 +71,37 @@
     <div class="wrap" id="work">
       <div class="panel"><div class="empty">Loading the cohort…</div></div>
     </div>
+
+    <footer class="appfoot">
+      <div class="legend">
+        <span><i style="background:var(--warn)"></i>Treated <em>— Medicare Part D</em></span>
+        <span><i style="background:var(--accent)"></i>Tested <em>— ClinicalTrials.gov</em></span>
+        <span><i style="background:var(--text-3)"></i>Harm <em>— openFDA FAERS</em></span>
+      </div>
+      <p class="fnote">Brand names resolved through openFDA drug labels and the NLM's RxNorm.
+        Describes the evidence base behind a medicine; not medical advice, and nothing here
+        should change a prescription.</p>
+      <div class="flinks">
+        <a class="flink" href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/>
+            <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></span>
+          <span><b>Jayanth Dolai</b><small>Built by</small></span>
+        </a>
+        <a class="flink" href="https://beyondtomorrowsummit.com/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18.5 9.4 9l3.5 4.6L16.1 9l4.9 9.5z"/><path d="M2.6 21.4h18.8"/></svg></span>
+          <span><b>BeyondTomorrow Summit</b><small>Chapter 02</small></span>
+        </a>
+      </div>
+    </footer>
   </main>
 
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -69,6 +69,21 @@
     const gap = d.g;
     const uncovered = hasTreated ? Math.max(0, 100 - d.te) : null;
 
+    const gaps = ALL.map((r) => r.g).filter((g) => g !== null && g !== undefined)
+                   .sort((x, y) => x - y);
+    const median = gaps.length ? gaps[Math.floor(gaps.length / 2)] : null;
+    const rank = hasTreated ? ALL.filter((r) => (r.g ?? -999) > gap).length + 1 : null;
+    const pctile = rank ? Math.round((1 - rank / gaps.length) * 100) : null;
+
+    const BINS = 14;
+    const lo = gaps.length ? Math.floor(Math.min(...gaps) / 5) * 5 : 0;
+    const hi = gaps.length ? Math.ceil(Math.max(...gaps) / 5) * 5 : 0;
+    const wBin = (hi - lo) / BINS || 1;
+    const counts = new Array(BINS).fill(0);
+    gaps.forEach((g) => { counts[Math.min(BINS - 1, Math.floor((g - lo) / wBin))]++; });
+    const mine = hasTreated ? Math.min(BINS - 1, Math.floor((gap - lo) / wBin)) : -1;
+    const tallest = Math.max(...counts, 1);
+
     let verdict;
     if (!hasTreated) {
       verdict = `Not yet in the Part D record, so there is no prescribing denominator to
@@ -107,17 +122,17 @@
       </div>
 
       <div class="tiles">
-        <div class="tile">
+        <div class="tile w">
           <div class="tl">Evidence gap</div>
           <div class="tv ${hasTreated && gap >= 10 ? "warn" : ""}">${hasTreated ? (gap > 0 ? "+" : "") + fmt(gap) : "—"}</div>
           <div class="tn">percentage points</div>
         </div>
-        <div class="tile">
+        <div class="tile w">
           <div class="tl">Treated over 65</div>
           <div class="tv">${pct(d.tr, 0)}</div>
           <div class="tn">of Part D prescriptions</div>
         </div>
-        <div class="tile">
+        <div class="tile a">
           <div class="tl">Trials admitting 75</div>
           <div class="tv acc">${pct(d.te, 0)}</div>
           <div class="tn">of ${d.t} adult trials</div>
@@ -129,7 +144,9 @@
         </div>
       </div>
 
-      <section class="panel">
+      <div class="cols">
+       <div class="colstack">
+       <section class="panel">
         <div class="ptitle">
           <h3>Tested against treated</h3>
           <em>share of population, 0–100%</em>
@@ -141,7 +158,7 @@
               <span style="left:100%"></span></div>
 
             <div class="row">
-              <div class="rlab">Treated<br><span style="color:var(--text-3)">over 65</span></div>
+              <div class="rlab">Treated<small>aged over 65</small></div>
               <div class="rtrack">
                 <div class="rfill treated" id="fTreated"></div>
                 <div class="rval" id="vTreated" style="left:0">${pct(d.tr, 1)}</div>
@@ -149,7 +166,7 @@
             </div>
 
             <div class="row">
-              <div class="rlab">Tested<br><span style="color:var(--text-3)">admits 75</span></div>
+              <div class="rlab">Tested<small>admits a 75-year-old</small></div>
               <div class="rtrack">
                 <div class="rfill tested" id="fTested"></div>
                 <div class="rval" id="vTested" style="left:0">${pct(d.te, 1)}</div>
@@ -163,8 +180,31 @@
         </div>
       </section>
 
-      <section class="panel">
-        <div class="ptitle"><h3>Provenance</h3><em>every figure above traces to one of these</em></div>
+       <section class="panel">
+        <div class="ptitle"><h3>How to read this</h3></div>
+        <div class="note caution">
+          <b>This is a floor, not the true gap.</b> Coverage is measured from each trial's
+          <b>declared</b> eligibility, not from who actually enrolled. A study with no upper
+          age limit may still have recruited nobody over 75, so the real shortfall is very
+          likely wider than the figure shown.
+        </div>
+        <div class="note">
+          <b>No causal claim is made.</b> The obvious hypothesis — that a wider gap shows up
+          as more harm in older patients — was tested across eight specifications. It did not
+          hold: the association collapsed when restricted to the drugs with the most reports,
+          precisely where the data is strongest. Margin reports that null result rather than
+          burying it. The gap itself is arithmetic over public records and stands on its own.
+        </div>
+        <div class="note">
+          <b>Not medical advice.</b> This tool describes the evidence base behind a medicine.
+          It does not evaluate whether any drug is appropriate for any person, and nothing
+          here should change a prescription.
+        </div>
+      </section>
+       </div>
+       <div class="colstack">
+       <section class="panel">
+        <div class="ptitle"><h3>Provenance</h3><em>every figure traces to one of these</em></div>
         <div class="prov">
           <div class="pcell">
             <div class="ps"><i style="background:var(--warn)"></i>Medicare Part D</div>
@@ -187,48 +227,22 @@
         </div>
       </section>
 
-      <section class="panel">
-        <div class="ptitle"><h3>How to read this</h3></div>
-        <div class="note caution">
-          <b>This is a floor, not the true gap.</b> Coverage is measured from each trial's
-          <b>declared</b> eligibility, not from who actually enrolled. A study with no upper
-          age limit may still have recruited nobody over 75, so the real shortfall is very
-          likely wider than the figure shown.
+       <section class="panel">
+        <div class="ptitle"><h3>Cohort position</h3><em>${ALL.length} drugs</em></div>
+        <div class="pbody">
+          <div class="rankline">
+            <div><b>${rank ? "#" + rank : "—"}</b><span>by gap width</span></div>
+            <div><b>${pctile !== null ? pctile + "th" : "—"}</b><span>percentile</span></div>
+            <div><b>${median !== null ? (median > 0 ? "+" : "") + fmt(median) : "—"}</b><span>cohort median</span></div>
+          </div>
+          <div class="hist" role="img" aria-label="Distribution of evidence gaps across the cohort">
+            ${counts.map((n, i) => `<i class="${i === mine ? "on" : ""}" style="height:${Math.max(3, (n / tallest) * 100)}%" title="${n} drugs"></i>`).join("")}
+          </div>
+          <div class="histax"><span>${lo > 0 ? "+" : ""}${lo}</span>
+            <span>distribution of evidence gaps</span><span>+${hi}</span></div>
         </div>
-        <div class="note">
-          <b>No causal claim is made.</b> The obvious hypothesis — that a wider gap shows up
-          as more harm in older patients — was tested across eight specifications. It did not
-          hold: the association collapsed when restricted to the drugs with the most reports,
-          precisely where the data is strongest. Margin reports that null result rather than
-          burying it. The gap itself is arithmetic over public records and stands on its own.
-        </div>
-        <div class="note">
-          <b>Not medical advice.</b> This tool describes the evidence base behind a medicine.
-          It does not evaluate whether any drug is appropriate for any person, and nothing
-          here should change a prescription.
-        </div>
-      </section>
-
-      <div class="foot">
-        <p>Sources: CMS Medicare Part D Prescribers by Geography and Drug · ClinicalTrials.gov
-           API v2 · openFDA drug adverse event endpoint. Brand names resolved via openFDA
-           drug labels and the NLM's RxNorm.</p>
-        <div class="flinks">
-          <a class="flink" href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/"
-             target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/>
-                 <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>
-            <span>Jayanth Dolai<small>Built by</small></span>
-          </a>
-          <a class="flink" href="https://beyondtomorrowsummit.com/"
-             target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 18.5 9.4 9l3.5 4.6L16.1 9l4.9 9.5z"/><path d="M2.6 21.4h18.8"/></svg>
-            <span>BeyondTomorrow Summit<small>Chapter 02</small></span>
-          </a>
-        </div>
+       </section>
+       </div>
       </div>`;
 
     requestAnimationFrame(() => {
