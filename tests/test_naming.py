@@ -32,3 +32,17 @@ def test_combination_products_are_flagged():
 def test_handles_empty_input():
     assert normalise("") == ""
     assert normalise(None) == ""
+
+
+def test_brand_lookup_keeps_the_pure_ingredient(monkeypatch):
+    from margin import brands
+
+    answers = {"Ozempic": "semaglutide", "insulin": "insulin, regular, human",
+               "Entresto": "sacubitril and valsartan", "metformin": "metformin"}
+    monkeypatch.setattr(brands, "_via_rxnorm", answers.get)
+    monkeypatch.setattr(brands, "_via_openfda", lambda name: "wrong form")
+    monkeypatch.setattr(brands, "_memo", {})
+    assert brands.to_ingredient("Ozempic") == "semaglutide"
+    assert brands.to_ingredient("Entresto") == "sacubitril and valsartan"
+    assert brands.to_ingredient("insulin") is None
+    assert brands.to_ingredient("metformin") is None

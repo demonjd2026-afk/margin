@@ -67,3 +67,14 @@ def test_every_page_has_a_clean_address(client):
         r = client.get(path)
         assert r.status_code == 200 and "<title>Margin" in r.text
     assert client.get("/api/nothing-here").status_code == 404
+
+
+def test_a_required_disease_is_not_a_barrier():
+    from margin.criteria import Criterion
+    from margin.protocol import _raises
+
+    assert not _raises("kidney", Criterion("inclusion", "on maintenance hemodialysis three times a week"))
+    assert not _raises("heart", Criterion("inclusion", "Angiographically proven coronary artery disease"))
+    assert _raises("kidney", Criterion("inclusion", "Creatinine clearance of at least 60 mL/min"))
+    assert _raises("heart", Criterion("inclusion", "No history of heart failure"))
+    assert _raises("kidney", Criterion("exclusion", "on dialysis"))

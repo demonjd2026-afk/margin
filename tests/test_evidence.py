@@ -58,3 +58,15 @@ def test_healthy_volunteer_and_phase_one_trials_are_not_patient_trials():
     assert make().is_patient_trial
     assert not make(phase="PHASE1").is_patient_trial
     assert not make(healthy_volunteers=True).is_patient_trial
+
+
+def test_a_combination_needs_every_part():
+    from margin.sources.ctgov import names_ingredient, Trial
+    import dataclasses
+
+    blank = {f.name: None for f in dataclasses.fields(Trial)}
+    both = Trial(**{**blank, "interventions": ["Sacubitril/Valsartan 97/103 mg"]})
+    one = Trial(**{**blank, "interventions": ["Valsartan 160 mg"]})
+    assert names_ingredient("Valsartan 160 mg", "valsartan")
+    assert both.studies("sacubitril and valsartan")
+    assert not one.studies("sacubitril and valsartan")

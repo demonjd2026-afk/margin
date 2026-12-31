@@ -11,6 +11,7 @@ logged.
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import logging
 import re
@@ -55,6 +56,7 @@ class Recent(OrderedDict):
         return value
 
 
+_one_at_a_time = threading.Lock()
 _live: Recent = Recent()
 _trials: Recent = Recent()
 _model: BarrierModel | None = None
@@ -98,6 +100,20 @@ async def headers(request: Request, call_next):
     return response
 
 
+def _libc(call: str, *args: int) -> None:
+    """Ask Linux's allocator for something; elsewhere, do nothing."""
+    try:
+        getattr(ctypes.CDLL("libc.so.6"), call)(*args)
+    except (OSError, AttributeError):
+        pass
+
+
+# Each request thread would otherwise keep a memory pool of its own (M_ARENA_MAX = -8),
+# and large blocks would stay after use (M_MMAP_THRESHOLD = -3).
+_libc("mallopt", -8, 1)
+_libc("mallopt", -3, 256 * 1024)
+
+
 def _build_live(key: str) -> dict:
     """The snapshot's calculation, run now for one drug."""
     try:
@@ -113,7 +129,7 @@ def _build_live(key: str) -> dict:
     readings = protocol.read_many(model(), read)
     order = list(protocol.BARRIERS)
     row = {
-        "key": key, "name": key.title(), "live": True,
+        "key": key, "name": key.title().replace(" And ", " and "), "live": True,
         "users": _data["users"].get(key),
         "trials": len(trials), "capped": len(found) >= LIVE_TRIALS, "read": len(read),
         "barriers": {b: round(100 * sum(b in r["barriers"] for r in readings.values())
@@ -151,11 +167,11 @@ def drugs() -> list[dict]:
              "users": d["users"]["users"]} for d in _drugs.values()]
 
 
-@app.get("/api/drug/{name}")
+@app.get("/api/drug/{name:path}")
 def drug(name: str) -> dict:
     key = normalise(name[:80])
-    if not key:
-        raise HTTPException(400, "Enter a drug name.")
+    if len(key) < 3:
+        raise HTTPException(400, "Enter a drug name of at least three letters.")
     via = None
     if key not in _drugs and key not in _live:
         # Resolve brands first: the registry matches a brand name only in the
@@ -163,7 +179,11 @@ def drug(name: str) -> dict:
         ingredient = brands.to_ingredient(name[:80])
         if ingredient:
             key, via = ingredient, name.strip().title()
-    row = _drugs.get(key) or _live.get(key) or _live.put(key, _build_live(key))
+    row = _drugs.get(key) or _live.get(key)
+    if not row:
+        with _one_at_a_time:                      # each lookup is heavy; two at once might not fit
+            row = _live.get(key) or _live.put(key, _build_live(key))
+            _libc("malloc_trim", 0)                # give back what the lookup used
     return {**row, "via": via}
 
 

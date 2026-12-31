@@ -144,6 +144,10 @@ class Encoder:
         fetch_encoder(folder)
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
+        # The runtime's own pool keeps the largest block it ever needed for each
+        # input shape. On a small server that adds up, so allocate per run.
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
         self._session = ort.InferenceSession(str(folder / "model.onnx"), options,
                                              providers=["CPUExecutionProvider"])
         self._tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))

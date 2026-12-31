@@ -9,11 +9,11 @@ show.
 
 Two public resolvers, tried in order, neither needing a key:
 
-* openFDA's drug label endpoint, which carries ``openfda.generic_name``
-  alongside ``openfda.brand_name``. Already a Margin source, so no new
-  dependency;
-* the National Library of Medicine's RxNorm, which covers names openFDA's
-  label index misses (Glucophage among them).
+* the National Library of Medicine's RxNorm, which answers with the pure
+  ingredient whatever form the brand comes in;
+* openFDA's drug labels, for names RxNorm doesn't hold. A brand can have
+  several labels, some for another form or a combination ("Advil" covers one
+  with acetaminophen), so the shortest name shared most widely wins.
 
 A name that resolves to itself, or to nothing, is left exactly as it was —
 this layer only ever redirects a brand onto its ingredient.
@@ -40,16 +40,18 @@ def _via_openfda(name: str) -> str | None:
     """The generic name openFDA files this brand's label under."""
     quoted = urllib.parse.quote(f'openfda.brand_name:"{name}"', safe=':"')
     try:
-        doc = get_json(f"{_FDA_LABEL}?search={quoted}&limit=1", pace=0.2)
+        doc = get_json(f"{_FDA_LABEL}?search={quoted}&limit=20", pace=0.2)
     except Exception as exc:                      # a miss is a 404, not a fault
         log.debug("openFDA brand lookup failed for %r: %s", name, exc)
         return None
 
-    results = (doc or {}).get("results") or []
-    if not results:
-        return None
-    names = (results[0].get("openfda") or {}).get("generic_name") or []
-    return names[0] if names else None
+    seen: dict[str, int] = {}
+    for label in (doc or {}).get("results") or []:
+        fda = label.get("openfda") or {}
+        if name.lower() in [b.lower() for b in fda.get("brand_name") or []]:
+            for generic in (fda.get("generic_name") or [])[:1]:
+                seen[generic.lower()] = seen.get(generic.lower(), 0) + 1
+    return min(seen, key=lambda g: (-seen[g], len(g))) if seen else None
 
 
 def _via_rxnorm(name: str) -> str | None:
@@ -64,11 +66,10 @@ def _via_rxnorm(name: str) -> str | None:
         log.debug("RxNorm lookup failed for %r: %s", name, exc)
         return None
 
-    for group in ((related or {}).get("relatedGroup") or {}).get("conceptGroup") or []:
-        for concept in group.get("conceptProperties") or []:
-            if concept.get("name"):
-                return concept["name"]
-    return None
+    found = [concept["name"]
+             for group in ((related or {}).get("relatedGroup") or {}).get("conceptGroup") or []
+             for concept in group.get("conceptProperties") or [] if concept.get("name")]
+    return " and ".join(sorted(found)) or None
 
 
 def to_ingredient(name: str) -> str | None:
@@ -85,12 +86,14 @@ def to_ingredient(name: str) -> str | None:
         return _memo[key]
 
     resolved = None
-    for resolver in (_via_openfda, _via_rxnorm):
+    for resolver in (_via_rxnorm, _via_openfda):
         found = resolver(name)
         if not found:
             continue
         candidate = normalise(found)
-        if candidate and candidate != key:
+        if set(key.split()) <= set(candidate.split()):
+            break                                 # "insulin" stays "insulin", not one kind of it
+        if candidate:
             resolved = candidate
             log.info("resolved brand %r -> %r", name, resolved)
             break

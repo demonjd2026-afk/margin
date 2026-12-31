@@ -7,6 +7,7 @@ keep people safe, and only the study team can judge that.
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Iterable
 
 from .criteria import BARRIERS, LEARNED, BarrierModel, Criterion, split_criteria, upper_age
@@ -26,6 +27,21 @@ ASK = {
 }
 
 
+# "On maintenance hemodialysis" as an entry requirement says who the trial is
+# for; it shuts nobody out for being old. Such a line counts as a kidney or
+# heart barrier only if it also sets a limit: a test result, or a "no".
+_SETS_A_LIMIT = re.compile(
+    r"\b(?:no|non|not|none|never|without|free of|absence|exclu\w+|normal|adequate|acceptable|satisfactory"
+    r"|sufficient|preserved|good|function\w*|creatinine|clearance|e?gfr|glomerular|ejection|shortening"
+    r"|l?v?ef|qtc?f?|protein\w*)\b|[<\u2264]", re.I)
+
+
+def _raises(name: str, c: Criterion) -> bool:
+    if c.section != "inclusion" or name not in ("kidney", "heart"):
+        return True
+    return bool(_SETS_A_LIMIT.search(c.text))
+
+
 def _flag(name: str, score: float | None, detail: str | None = None) -> dict:
     return {"type": name, "label": BARRIERS[name], "ask": ASK[name],
             "score": None if score is None else round(float(score), 2), "detail": detail}
@@ -43,7 +59,7 @@ def check(model: BarrierModel, text: str, max_age: int | None = None) -> dict:
     scores = model.scores(criteria)
     lines, found = [], []
     for c, row in zip(criteria, scores):
-        flags = [_flag(k, s) for k, s in zip(LEARNED, row) if s >= THRESHOLD]
+        flags = [_flag(k, s) for k, s in zip(LEARNED, row) if s >= THRESHOLD and _raises(k, c)]
         limit = upper_age(c)
         age = _age_flag(limit) if limit else None
         if age:
@@ -79,7 +95,7 @@ def read_many(model: BarrierModel, trials: Iterable[dict],
     for start in range(0, len(unique), step):
         part = unique[start:start + step]
         for c, row in zip(part, model.scores(part)):
-            hits = {k for k, s in zip(LEARNED, row) if s >= THRESHOLD}
+            hits = {k for k, s in zip(LEARNED, row) if s >= THRESHOLD and _raises(k, c)}
             limit = upper_age(c)
             if limit and _age_flag(limit):
                 hits.add("age")

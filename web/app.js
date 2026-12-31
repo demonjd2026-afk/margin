@@ -29,10 +29,12 @@ const DRAW = {
   table: "M4 5h16v14H4zM4 10h16M4 14.5h16M10 10v9", seat: "M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01", dial: "M4 17a8.5 8.5 0 1 1 16 0M12 16l4-6", list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
   check: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 14.5l2 2 4-4.5", flask: "M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 14.5h9", target: "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z", drop: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
   link: "M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1-1", copy: "M9 9h11v11H9zM5 15H4V4h11v1", left: "m15 6-6 6 6 6",
+  chat: "M4 5h16v11H10l-5 4v-4H4z", plus: "M12 5v14M5 12h14",
   search: "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4", go: "m9 6 6 6-6 6", up: "M12 19V5M6 11l6-6 6 6", clip: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5",
   file: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4", save: "M12 4v11M7 11l5 5 5-5M5 20h14", all: "M4 6h16M4 12h16M4 18h16", flag: "M5 21V4M5 4h13l-3 4.5 3 4.5H5", warn: "M12 9v4M12 17h.01M10.3 4 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z",
 };
 const icon = (k, c = "ico") => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${DRAW[k]}"/></svg>`;
+const head = (k, title, more = "") => `<div class="head"><span class="tile">${icon(k)}</span><h2>${title}</h2>${more}</div>`;
 const badge = (d) => d.verdict === "under" ? `<span class="badge">Clear shortfall</span>` : `<span class="badge maybe">Too close to call</span>`;
 
 async function api(path, options) {
@@ -152,26 +154,26 @@ async function overview(current) {
         <p class="lead soft">Margin shows who was missing from each drug's trials, then finds the criteria that could have kept them out.</p>
         <button class="lookup" data-find aria-haspopup="dialog">${icon("search")}<span>Search a drug, brand or trial number</span><span class="btn">Search</span></button>
         <p class="small">Writing a trial? <a href="/check">Check a protocol</a></p></div>
-      <div class="card"><div class="head"><h2>${icon("pill")}Trials against users</h2><div class="seg" role="group" aria-label="Fill the capsule with">${picks.map((p) => `<button data-pick="${esc(p.key)}">${esc(p.name)}</button>`).join("")}</div></div>
+      <div class="card">${head("pill", "Trials against users", `<div class="seg" role="group" aria-label="Fill the capsule with">${picks.map((p) => `<button data-pick="${esc(p.key)}">${esc(p.name)}</button>`).join("")}</div>`)}
         ${capsule("A capsule filled with people. One half shows the people in the drug's trials, the other the people who take it. Marigold marks those 65 or over.")}</div>
     </section>
     <section class="bento">
-      <div class="card fill"><div class="head"><div><h2>${icon("map")}${s.compared} drugs, and who was in their trials</h2><p class="small" id="hint"></p></div><div class="seg" role="group" aria-label="Chart"><button data-view="map">${icon("map")}Map</button><button data-view="gap">${icon("gap")}Widest gap</button><button data-view="users">${icon("people")}Most used</button></div></div>
+      <div class="card fill">${head("map", `${s.compared} drugs, and who was in their trials`, `<div class="seg" role="group" aria-label="Chart"><button data-view="map">${icon("map")}Map</button><button data-view="gap">${icon("gap")}Widest gap</button><button data-view="users">${icon("people")}Most used</button></div>`)}
         <div class="plot" id="plot"></div>
         <div class="key" id="key"></div></div>
       <div class="side-stack">
-        <div class="card"><h2>${icon("people")}Clear shortfall of older people</h2><strong class="fig" style="margin-top:12px"><span data-count="${s.under}">${s.under}</span> <span class="of">of ${s.compared} drugs</span></strong>
+        <div class="card">${head("people", "Clear shortfall of older people")}<strong class="fig"><span data-count="${s.under}">${s.under}</span> <span class="of">of ${s.compared} drugs</span></strong>
           <div class="waffle" aria-hidden="true">${Array.from({ length: s.compared }, (_, i) => `<i class="${i < s.under ? "" : "no"}"></i>`).join("")}</div>
-          <p class="small">The other ${s.compared - s.under} are too close to call. ${s.over ? `${s.over} show` : "None show"} a clear excess.</p></div>
-        <div class="card fill"><h2>${icon("shut")}What trials restrict most</h2><p class="small" style="margin:2px 0 16px">Share of ${num(s.trials_read)} trials, estimated by the model</p>
-          <div class="beams">${top.map(([k, v]) => `<div>${icon(k)}<span>${LABEL[k]}</span><span>${v}%</span><div class="beam"><i style="width:calc(${v}% - 6px)"></i></div></div>`).join("")}</div></div>
+          <p class="small">The other ${s.compared - s.under} are too close to call: their 95% ranges touch. ${s.over ? `${s.over} show` : "None show"} a clear excess.</p></div>
+        <div class="card fill">${head("shut", "What trials restrict most")}
+          <div class="beams">${top.map(([k, v]) => `<div>${icon(k)}<span>${LABEL[k]}</span><span>${v}%</span><div class="beam"><i style="width:calc(${v}% - 6px)"></i></div></div>`).join("")}</div><p class="small" style="margin-top:14px">Share of ${num(s.trials_read)} trials, estimated by the model.</p></div>
       </div>
     </section>
     <section class="card band"><div class="stack"><h2>Find the line that shuts older people out</h2><p>Paste draft criteria or a trial number. Margin marks each line that could exclude older adults and asks what the study team should.</p><p style="margin-top:18px"><a class="btn" href="/check">${icon("check")}Check a protocol</a></p></div>
       <div class="sheet">${[["Adults aged 18 to 70 years", "Upper age limit of 70", "Could health status decide instead?"], ["eGFR below 60 mL/min/1.73 m²", "Kidney function", "Does the drug's clearance justify this cut-off?"], ["Known allergy to the study drug"], ["Any condition that, in the investigator's opinion, makes the patient unsuitable", "Open-ended illness clause", "Can it be specific?"]]
         .map(([t, b, q], i) => `<div><em>${i + 1}</em><span>${b ? `<mark>${t}</mark>` : t}</span><small>${b ? `<b>${b}</b>${q}` : ""}</small></div>`).join("")}</div></section>
     <section class="card grid">
-      <div class="head"><h2>${icon("table")}Compare drugs</h2>
+      <div class="head"><span class="tile">${icon("table")}</span><h2>Compare drugs</h2>
         <div class="seg" role="group" aria-label="Show drugs">${[["", "All", rows.length], ["under", "Clear shortfall", s.under], ["unclear", "Too close to call", rows.length - s.under - s.over]].map(([k, t, n]) => `<button data-only="${k}">${t} <small>${n}</small></button>`).join("")}</div>
         <label class="search">${icon("search")}<span class="sr">Filter drugs by name</span><input id="filter" type="search" placeholder="Filter by name"></label>
         <button class="btn quiet" id="csv">${icon("save")}Download CSV</button></div>
@@ -249,8 +251,7 @@ async function overview(current) {
       <div class="tip"></div>`;
     label();
     if (!calm) animate($$(".bub", plot), { scale: [0, 1] }, { delay: stagger(0.006), type: "spring", bounce: 0.25, duration: 0.6 });
-    $("#hint").textContent = "Bigger circles mean more people take it. On the dashed line, trials would match users.";
-    $("#key").innerHTML = toggles;
+    $("#key").innerHTML = `${toggles}<span class="read">Bigger circles mean more people take it. On the dashed line, trials would match users.</span>`;
     light(lit && line.includes(lit) ? lit : seen()[0]);
   };
   const toggles = `<button data-on="under"><i></i>Clear shortfall</button><button data-on="unclear"><i class="n"></i>Too close to call</button>`;
@@ -264,8 +265,7 @@ async function overview(current) {
     }
     $("#from").textContent = by === "gap" ? "Widest gap" : "Most used"; $("#till").textContent = by === "gap" ? "Narrowest" : "Least used";
     line.forEach((d, i) => Object.assign(node(d).style, { left: `${i / line.length * 100}%`, width: `${100 / line.length}%` }));
-    $("#hint").textContent = "Each line is one drug: from its trials (ring) up to the people who take it (dot), 65 or over.";
-    $("#key").innerHTML = toggles;
+    $("#key").innerHTML = `${toggles}<span class="read">Each line is one drug: from its trials (ring) up to the people who take it (dot), 65 or over.</span>`;
     light(line[Math.min(3, line.length - 1)]);
   };
   const draw = (to) => { mode = to; press($$("[data-view]"), (b) => b.dataset.view === to); if (to === "map") map(); else ranked(to);
@@ -328,7 +328,7 @@ function says(d) {
 }
 function crowd(share, title, note) {
   const old = Math.round(share);
-  return `<div class="card"><div class="head"><h2>${icon("people")}${old} in 100 ${title}</h2></div><div class="dots" role="img" aria-label="${old} of 100 people are 65 or over">${
+  return `<div class="card">${head("people", `${old} in 100 ${title}`)}<div class="dots" role="img" aria-label="${old} of 100 people are 65 or over">${
     Array.from({ length: 100 }, (_, i) => `<i class="${i < old ? "old" : ""}"></i>`).join("")}</div><p class="small">${note}</p></div>`;
 }
 // Two needles on one scale: each arc is a 95% interval.
@@ -345,23 +345,22 @@ function dial(t, u) {
 }
 
 async function drug(name, current) {
-  const slow = setTimeout(() => current() && show(`<section class="card stack" style="margin-top:4vh"><h2 role="status">${icon("search")}Reading ${esc(name)}'s trials now</h2>
-    <p class="soft">It isn't in the index yet, so its trials are being fetched from ClinicalTrials.gov and read by the model.</p></section>`), 350);
+  const slow = setTimeout(() => current() && show(`<section class="card stack" style="margin-top:4vh">${head("search", `Reading ${esc(name)}'s trials now`)}<p class="soft">It isn't in the index yet, so its trials are being fetched from ClinicalTrials.gov and read by the model.</p></section>`), 350);
   let d, s;
   try { [d, s] = await Promise.all([load(`drug/${encodeURIComponent(name)}`), load("summary")]); } finally { clearTimeout(slow); }
   if (!current()) return;
   const top = Object.entries(d.barriers).sort((a, b) => b[1] - a[1]), both = d.users && d.enrolled, under = d.verdict === "under";
   const useNote = d.users && `About ${big(d.users.users)} US adults a year, from ${num(d.users.people)} survey respondents, 2021 to 2023.`;
   const triNote = d.enrolled && `${num(d.enrolled.people)} participants in the ${num(d.enrolled.trials)} patient trials that posted ages.`;
-  const head = `<div class="say"><p class="crumb"><a href="/">Drugs</a><span aria-hidden="true">/</span><span>${esc(d.name)}</span></p>
+  const intro = `<div class="say"><p class="crumb"><a href="/">Drugs</a><span aria-hidden="true">/</span><span>${esc(d.name)}</span></p>
       ${d.via ? `<p class="note">${esc(d.via)} is a brand name. This is its active ingredient.</p>` : ""}<div class="row"><h1>${esc(d.name)}</h1>${both ? badge(d) : ""}</div><p class="lead soft">${says(d)}</p>
       <dl class="facts">${d.users ? `<div><dt>${icon("people")}US adults a year</dt><dd>${big(d.users.users)}</dd></div>` : ""}<div><dt>${icon("flask")}Patient trials</dt><dd>${num(d.trials)}${d.capped ? "+" : ""}</dd></div>${d.enrolled ? `<div><dt>${icon("age")}Participants with ages</dt><dd>${num(d.enrolled.people)}</dd></div>` : ""}</dl>
       ${d.live ? `<p class="small">Read live from ClinicalTrials.gov just now${d.capped ? ", from its first 500 trials" : ""}.</p>` : ""}<p><button class="btn quiet" id="copy">${icon("link")}<span>Copy link</span></button></p></div>`;
   await show(`
-    <section class="${both ? "hero" : "title"}">${head}${both ? `<div class="card"><div class="head"><h2>${icon("pill")}Trials against users</h2></div>${capsule(`${Math.round(d.enrolled.share65)}% of people in its trials and ${Math.round(d.users.share65)}% of people taking it are 65 or over`)}</div>` : ""}</section>
+    <section class="${both ? "hero" : "title"}">${intro}${both ? `<div class="card">${head("pill", "Trials against users")}${capsule(`${Math.round(d.enrolled.share65)}% of people in its trials and ${Math.round(d.users.share65)}% of people taking it are 65 or over`)}</div>` : ""}</section>
     ${under ? `<section class="two">
-      <div class="card" id="demo"><div class="head"><h2>${icon("seat")}Who got a place</h2>${seatSwitch}</div>${seats(d.users.share65, d.enrolled.share65)}<p class="fact" aria-live="polite"></p></div>
-      <div class="card fill"><div class="head"><h2>${icon("dial")}How sure the gap is</h2><p class="key"><span><i class="f"></i>In trials</span><span><i></i>Taking it</span></p></div>
+      <div class="card" id="demo">${head("seat", "Who got a place", seatSwitch)}${seats(d.users.share65, d.enrolled.share65)}<p class="fact" aria-live="polite"></p></div>
+      <div class="card fill">${head("dial", "How sure the gap is", `<p class="key"><span><i class="f"></i>In trials</span><span><i></i>Taking it</span></p>`)}
         ${dial(d.enrolled, d.users)}
         <div class="stack" style="margin-top:auto;padding-top:14px"><p>The two ranges don't touch, so the gap is unlikely to be chance. About <strong>${big(d.users.users * d.users.share65 / 100)}</strong> people aged 65 or over take it in the US each year.</p>
         <p class="small">Arcs show 95% intervals: ${Math.round(d.enrolled.lo)} to ${Math.round(d.enrolled.hi)} for trials, ${Math.round(d.users.lo)} to ${Math.round(d.users.hi)} for users. ${triNote} ${useNote}</p></div></div>
@@ -369,10 +368,10 @@ async function drug(name, current) {
       ${d.enrolled ? crowd(d.enrolled.share65, "people in its trials were 65 or over", `${triNote} 95% interval ${Math.round(d.enrolled.lo)} to ${Math.round(d.enrolled.hi)}.`) : ""}
       ${d.users ? crowd(d.users.share65, "people taking it are 65 or over", `${useNote} 95% interval ${Math.round(d.users.lo)} to ${Math.round(d.users.hi)}.`) : ""}</section>` : ""}
     <section class="two">
-      <div class="card fill"><div class="head"><h2>${icon("shut")}What its trials restrict</h2><p class="key"><span><i class="f"></i>This drug</span><span><i></i>All drugs</span></p></div>
+      <div class="card fill">${head("shut", "What its trials restrict", `<p class="key"><span><i class="f"></i>This drug</span><span><i></i>All drugs</span></p>`)}
         <div class="beams">${top.map(([k, v]) => `<div>${icon(k)}<span>${LABEL[k]}</span><span>${v}%</span><div class="beam" title="All drugs: ${s.barriers[k]}%"><i style="width:calc(${v}% - 6px)"></i><em style="left:${s.barriers[k]}%"></em></div></div>`).join("")}</div>
         <p class="small" style="margin-top:16px">Share of trials with each kind of barrier, in ${num(d.read)} of its ${num(d.trials)}${d.capped ? "+" : ""} patient trials. Model estimates.</p></div>
-      <div class="card"><div class="head"><h2>${icon("list")}Trials to look at</h2><p class="small">Most kinds of barrier first</p></div>
+      <div class="card">${head("list", "Trials to look at")}
         <div class="list">${d.examples.slice(0, 4).map((t) => `<a href="${to.trial(t.id)}"><strong>${esc(t.title)}</strong><span class="small">${esc(t.id)}${t.n ? `, ${num(t.n)} people` : ""}</span>${icon("go", "go")}${tags(t.barriers)}</a>`).join("")}</div></div>
     </section>`);
   enliven();
@@ -400,103 +399,191 @@ Exclusion Criteria:
 - Current use of anticoagulants, diuretics or systemic corticosteroids
 - Any condition that, in the investigator's opinion, makes the patient unsuitable
 - Known allergy to the study drug`;
-let draft = "";
 
-function report(r) {
+// One window holds the whole exchange: messages on the left, the review they
+// open on the right, and the box to type in underneath. It lasts for the visit.
+let draft = "", talk = [], open = -1, busy = false;
+
+function tally(r) {
+  const n = {};
+  r.lines.forEach((l) => l.flags.forEach((f) => { n[f.type] = (n[f.type] || 0) + 1; }));
+  return Object.entries(n).sort((a, b) => b[1] - a[1]);
+}
+const lineCount = (n) => `${n} line${n === 1 ? "" : "s"}`;
+function answer(r) {
+  const most = tally(r), total = r.lines.length;
+  const lead = r.flagged ? `${r.flagged} of ${lineCount(total)} could turn older adults away.`
+    : total === 1 ? "That line wasn't flagged." : `None of the ${total} lines was flagged.`;
+  const top = most.filter(([, n]) => n === most[0][1]).map(([k]) => LABEL[k].toLowerCase());
+  const about = !r.flagged ? "The model misses about one barrier in four, so read them yourself too."
+    : top.length === 1 ? `The most common reason is ${top[0]}.` : "";
+  const age = r.registry_age_flag ? ` Its registered upper age limit is ${r.max_age}.` : "";
+  const who = r.enrolled65 != null ? ` ${pct(r.enrolled65)} of the ${num(r.enrolled_known)} people with a posted age were 65 or over.` : "";
+  return `<strong>${lead}</strong> ${about}${age}${who}`;
+}
+const strip = (r, tag, more = () => "") => `<span class="strip" aria-hidden="true">${r.lines.map((l, i) => `<${tag} class="${l.flags.length ? "hit" : ""}" ${more(l, i)}></${tag}>`).join("")}</span>`;
+function bubble(m, i) {
+  if (m.me) return `<div class="turn me"><div class="said">${m.me}</div></div>`;
+  return `<div class="turn"><img src="/mark.svg" alt="Margin"><div class="reply"><p class="${m.wait ? "wait" : m.bad ? "error" : ""}">${m.it}</p>${
+    m.r ? `<button class="slip" data-open="${i}" aria-pressed="${i === open}">${strip(m.r, "i")}<span>${i === open ? "Showing now" : "Open this review"}</span>${icon("go", "go")}</button>` : ""}</div></div>`;
+}
+function review(r) {
   let section = "", doc = "";
   r.lines.forEach((line, i) => {
     if (line.section !== section) { section = line.section; doc += `<h3>${section === "inclusion" ? "Inclusion criteria" : "Exclusion criteria"}</h3>`; }
     doc += `<div class="crit" id="line-${i}" data-types="${line.flags.map((f) => f.type).join(" ")}"><em>${i + 1}</em><p>${line.flags.length ? `<mark>${esc(line.text)}</mark>` : esc(line.text)}</p>${
-      line.flags.length ? `<ul>${line.flags.map((f) => `<li>${icon(f.type)}<strong>${esc(f.detail || f.label)}</strong><span>${f.ask}</span></li>`).join("")}</ul>` : ""}</div>`;
+      line.flags.length ? `<ul>${line.flags.map((f) => `<li>${icon(f.type)}<strong>${esc(f.detail || f.label)}</strong><span>${esc(f.ask)}</span></li>`).join("")}</ul>` : ""}</div>`;
   });
-  const count = {};
-  r.lines.forEach((l) => l.flags.forEach((f) => { count[f.type] = (count[f.type] || 0) + 1; }));
-  return `<section class="report">
-    <aside class="card side stack">
-      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tick" cx="60" cy="60" r="57" pathLength="100"/><circle cx="60" cy="60" r="47" pathLength="100"/><circle class="val" cx="60" cy="60" r="47" pathLength="100" style="--p:${100 * r.flagged / r.lines.length}"/></svg>
-        <div><strong class="fig">${r.flagged}</strong>of ${r.lines.length} lines<br>could exclude</div></div>
-      <div class="strip" aria-hidden="true">${r.lines.map((l, i) => `<a data-line="${i}" class="${l.flags.length ? "hit" : ""}" title="${esc(l.text.slice(0, 90))}"></a>`).join("")}</div>
-      ${r.flagged ? `<div class="chips" role="group" aria-label="Show"><button data-type="" aria-pressed="true">${icon("all")}All lines<span>${r.lines.length}</span></button><button data-type="*">${icon("flag")}Flagged<span>${r.flagged}</span></button>${
-        Object.entries(count).map(([k, n]) => `<button data-type="${k}">${icon(k)}${LABEL[k]}<span>${n}</span></button>`).join("")}</div>
-      <button class="btn" id="copy">${icon("copy")}<span>Copy the questions</span></button>` : ""}
-      <p class="small">A flag is a question, not a verdict: many criteria protect patients. The model misses about one barrier in four, so read the unmarked lines too.</p>
-    </aside>
-    <div class="card stack">
-      ${r.registry_age_flag ? `<p class="note">${icon("age")}<span><strong>The registered upper age limit is ${r.max_age}.</strong> ${r.registry_age_flag.ask}</span></p>` : ""}
-      <div class="doc">${doc}</div></div></section>`;
+  const source = r.id ? `<a class="btn quiet" href="https://clinicaltrials.gov/study/${esc(r.id)}" target="_blank" rel="noopener noreferrer">${icon("link")}${esc(r.id)}</a>` : "";
+  return `<div class="top">${head("file", esc(r.id ? r.title : r.name), source + (r.flagged ? `<button class="btn quiet" id="copy">${icon("copy")}<span>Copy questions</span></button>` : ""))}
+      ${strip(r, "a", (l, i) => `data-line="${i}" title="${esc(l.text.slice(0, 90))}"`)}
+      ${r.flagged ? `<div class="chips" role="group" aria-label="Show"><button data-type="" aria-pressed="true">All<span>${r.lines.length}</span></button><button data-type="*" aria-pressed="false">${icon("flag")}Flagged<span>${r.flagged}</span></button>${
+        tally(r).map(([k, n]) => `<button data-type="${k}" aria-pressed="false">${icon(k)}${LABEL[k]}<span>${n}</span></button>`).join("")}</div>` : ""}</div>
+    <div class="pages" tabindex="0" role="region" aria-label="Reviewed criteria">
+      ${r.registry_age_flag ? `<p class="note">${icon("age")}<span><strong>The registered upper age limit is ${r.max_age}.</strong> ${esc(r.registry_age_flag.ask)}</span></p>` : ""}
+      <div class="doc">${doc}</div>
+      <p class="small">${r.n ? `${num(r.n)} people took part. ` : ""}A flag is a question, not a verdict: many criteria protect patients. The model misses about one barrier in four, so read the unmarked lines too.</p></div>`;
 }
-function wireReport(r) {
-  $$("[data-type]").forEach((b) => { b.onclick = () => {
-    const t = b.dataset.type; press($$("[data-type]"), (x) => x === b);
-    $$(".crit").forEach((c) => { const has = c.dataset.types.split(" ").filter(Boolean); c.hidden = t === "*" ? !has.length : Boolean(t) && !has.includes(t); });
+function only(t) {
+  press($$("#review [data-type]"), (x) => x.dataset.type === t);
+  $$("#review .crit").forEach((c) => { const has = c.dataset.types.split(" ").filter(Boolean); c.hidden = t === "*" ? !has.length : Boolean(t) && !has.includes(t); });
+  $$("#review .doc h3").forEach((h) => { let n = h.nextElementSibling, any = false; while (n && n.matches(".crit")) { any ||= !n.hidden; n = n.nextElementSibling; } h.hidden = !any; });
+  $("#review .pages").scrollTop = 0;
+}
+function wireReview(r) {
+  $$("#review [data-type]").forEach((b) => { b.onclick = () => only(b.dataset.type); });
+  $$("#review [data-line]").forEach((a) => { a.onclick = () => {
+    only("");
+    const line = $(`#line-${a.dataset.line}`), pages = $("#review .pages"), behavior = calm ? "auto" : "smooth";
+    $$("#review .here").forEach((x) => x.classList.remove("here")); line.classList.add("here");
+    if (pages.scrollHeight > pages.clientHeight + 4) pages.scrollTo({ top: line.offsetTop - (pages.clientHeight - line.offsetHeight) / 2, behavior });
+    else line.scrollIntoView({ block: "center", behavior });
   }; });
-  $$("[data-line]").forEach((a) => { a.onclick = () => {
-    const all = $("[data-type='']"); if (all) all.click();
-    const c = $(`#line-${a.dataset.line}`); $$(".here").forEach((x) => x.classList.remove("here")); c.classList.add("here"); c.scrollIntoView({ block: "center", behavior: "smooth" });
-  }; });
-  const button = $("#thread #copy");
+  const button = $("#review #copy");
   if (button) button.onclick = () => copy(button, r.lines.filter((l) => l.flags.length)
     .map((l) => `${l.text}\n${l.flags.map((f) => `  - ${f.detail || f.label}: ${f.ask}`).join("\n")}`).join("\n\n"));
 }
-
-// The review reads as an exchange: what was sent, then Margin's answer to it.
-const sent = (r, text) => r.id
-  ? `<div class="said"><b>${esc(r.title)}</b><small><a href="https://clinicaltrials.gov/study/${esc(r.id)}" target="_blank" rel="noopener noreferrer">${esc(r.id)}</a>${r.n ? `, ${num(r.n)} participants` : ""}</small></div>`
-  : `<div class="said"><b>${text === SAMPLE ? "Example: a type 2 diabetes draft" : "Draft criteria"}</b><small>${r.lines.length} lines</small></div>`;
-function answer(r) {
-  const count = {};
-  r.lines.forEach((l) => l.flags.forEach((f) => { count[f.type] = (count[f.type] || 0) + 1; }));
-  const most = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
-  return `<strong>${r.flagged ? `${r.flagged} of ${r.lines.length} lines could turn older adults away.` : `None of the ${r.lines.length} lines was flagged.`}</strong> ${
-    most ? `The most common barrier is ${LABEL[most[0]].toLowerCase()}. Each marked line has a question for the study team.` : "The model misses about one barrier in four, so read the lines yourself too."}${
-    r.enrolled65 != null ? ` In this trial, ${pct(r.enrolled65)} of the ${num(r.enrolled_known)} people with a posted age were 65 or over.` : ""}`;
+// Redraw the conversation from what has been said so far.
+function converse() {
+  const thread = $("#thread");
+  if (!thread) return;
+  $(".window").classList.toggle("reviewing", Boolean(talk[open]?.r)); $("#fresh").hidden = !talk.length;
+  thread.innerHTML = talk.length ? talk.map(bubble).join("") : `<div class="hello"><img src="/mark.svg" alt="" width="46" height="46"><h2>What should Margin read?</h2>
+    <p class="soft">Paste a trial's eligibility criteria, or give its number. Margin marks the lines that could turn older adults away.</p>
+    <div class="starters"><button id="sample">${icon("file")}<span><b>Example draft</b>Type 2 diabetes</span></button><a href="/check/NCT00805311">${icon("heart")}<span><b>NCT00805311</b>Carotid artery stenosis</span></a><a href="/check/NCT00481364">${icon("pill")}<span><b>NCT00481364</b>Atorvastatin in dialysis</span></a></div></div>`;
+  const sample = $("#sample");
+  if (sample) sample.onclick = () => send(SAMPLE);
+  $$("[data-open]", thread).forEach((b) => { b.onclick = () => openReview(+b.dataset.open); });
+  thread.scrollTop = thread.scrollHeight;
 }
-const turn = (html, busy) => `<div class="turn" role="status"><img src="/mark.svg" alt="Margin"><p class="reply ${busy ? "wait" : ""}">${html}</p></div>`;
+// On a phone the window grows with the page, so bring the newest message to the top.
+const follow = () => requestAnimationFrame(() => {
+  const t = $("#thread"), last = t && $(".turn:last-child", t);
+  if (last && getComputedStyle(t).overflowY === "visible") scrollTo({ top: last.getBoundingClientRect().top + scrollY - 150, behavior: "instant" });
+});
+function openReview(i, quiet) {
+  open = i; converse();
+  const r = talk[i].r;
+  $("#review").innerHTML = review(r); wireReview(r);
+  const here = r.id ? to.trial(r.id) : "/check";
+  if (location.pathname !== here) history.pushState(null, "", here);
+  if (!calm) animate($$("#review .crit").slice(0, 14), { opacity: [0, 1] }, { duration: 0.3, delay: stagger(0.025) });
+  if (!quiet) follow();
+}
+const ready = () => { const b = $("#ask .send"); if (b) b.disabled = busy || !$("#text").value.trim(); };
+const count = () => { const n = $("#text").value.length; $("#size").textContent = n ? `${num(n)} of 30,000 characters` : "Read in memory, never saved"; ready(); };
+const say = (me, it, bad) => { talk.push({ me }, { it, bad }); converse(); follow(); };
+
+async function ask(me, job, name) {
+  if (busy) return;
+  busy = true;
+  const wait = { it: "Reading each line…", wait: true };
+  talk.push({ me }, wait); converse(); follow(); ready(); $("#ask")?.classList.add("busy");
+  let next;
+  try { const r = await job(); next = { it: answer(r), r: { ...r, name } }; }
+  catch (e) { next = { it: esc(e.message), bad: true }; }
+  busy = false;
+  const at = talk.indexOf(wait);
+  if (at < 0) return;
+  talk[at] = next;
+  if (!$("#ask")) { if (next.r) open = at; return; }      // they left the page; it will be here when they return
+  $("#ask").classList.remove("busy"); ready();
+  if (next.r) openReview(at); else { converse(); follow(); }
+}
+const trialIn = (text) => text.match(/^(?:https?:\/\/(?:www\.)?clinicaltrials\.gov\/\S*?)?\b(NCT\d{8})\b\S*$/i)?.[1].toUpperCase();
+const ASKED = { age: /\bages?\b|\bold/i, kidney: /kidney|renal/i, cognition: /memory|cognit|dementia/i, heart: /heart|stroke|cardi/i, cancer: /cancer|tumou?r/i,
+  medicines: /medicine|drug|medication/i, function: /frail|life expect/i, open_ended: /open.ended|illness|vague/i };
+const short = (text) => !text.includes("\n") && (text.length < 20 || /\?\s*$/.test(text));
+
+function send(text) {
+  const what = text.trim(), id = trialIn(what);
+  if (!what || busy) return;
+  draft = $("#text").value = ""; count();
+  if (id) return recall(id);
+  if (short(what)) {                 // a word or a question: filter the open review, or say what Margin reads
+    const r = talk[open]?.r, kind = Object.keys(ASKED).find((k) => ASKED[k].test(what));
+    const n = r && kind ? r.lines.filter((l) => l.flags.some((f) => f.type === kind)).length : 0;
+    say(esc(what), n ? `Showing the ${n === 1 ? "line" : `${n} lines`} flagged for ${LABEL[kind].toLowerCase()}.` : r && kind ? `Nothing in this review is flagged for ${LABEL[kind].toLowerCase()}.`
+      : "Margin reads eligibility criteria and can't answer questions. Paste the criteria, one per line, or give a trial number such as NCT00805311.");
+    if (n) only(kind);
+    return;
+  }
+  const lines = what.split("\n").filter((l) => l.trim());
+  const first = (lines.find((l) => !/^\W*(inclusion|exclusion)/i.test(l)) || "Draft criteria").replace(/^[\s\-*•\d.)]+/, "");
+  const sample = what === SAMPLE;
+  ask(sample ? "<b>Example draft</b><small>Type 2 diabetes</small>" : `<b>${esc(first.length > 90 ? `${first.slice(0, 88)}…` : first)}</b><small>${lineCount(lines.length)} pasted</small>`,
+    () => api("protocol", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: what }) }), sample ? "Example draft: type 2 diabetes" : "Your draft criteria");
+}
+function recall(id) {
+  const seen = talk.findIndex((m) => m.r?.id === id);
+  if (seen >= 0) openReview(seen, true);
+  else ask(`<b>${esc(id)}</b><small>From ClinicalTrials.gov</small>`, () => load(`trial/${encodeURIComponent(id)}`));
+}
+async function takeFile(f) {
+  if (!f) return;
+  const words = f.size > 120000 ? null : await f.text().catch(() => null);
+  if (words == null || words.length > 30000 || words.includes("\u0000") || !words.trim()) return say(`<b>${esc(f.name.slice(0, 60))}</b>`, "That file can't be read. Use a plain text file of up to 30,000 characters.", true);
+  draft = $("#text").value = words; count(); $("#text").focus();
+}
 
 async function check(id, current) {
-  await show(`
-    <section class="ask"><div><h1>Check a protocol</h1><p class="soft" style="margin-top:6px">Find the criteria that would turn older adults away, before the trial starts.</p></div>
-      <form id="ask" class="card composer"><label class="sr" for="text">Eligibility criteria, or a trial number</label>
-        <textarea id="text" rows="3" maxlength="30000" spellcheck="false" placeholder="Paste eligibility criteria, one per line, or type a trial number such as NCT00805311"></textarea>
-        <div class="deck"><button type="button" class="btn quiet" id="attach">${icon("clip")}Add a text file</button><input type="file" id="file" accept=".txt,.md,text/plain" hidden>
-          <span class="small" id="size">Read in memory, never saved</span><button class="send" aria-label="Check" disabled>${icon("up")}</button></div></form>
-      <div class="starters"><button id="sample">${icon("file")}Example diabetes draft</button><a href="/check/NCT00805311">${icon("heart")}Carotid artery stenosis trial</a><a href="/check/NCT00481364">${icon("medicines")}Atorvastatin in dialysis patients</a></div>
-    </section><div id="thread"></div>`);
-  if (!current()) return;
-  const form = $("#ask"), text = $("#text"), thread = $("#thread"), send = $(".send");
-  const typed = () => { draft = text.value; send.disabled = !draft.trim(); $("#size").textContent = draft ? `${num(draft.length)} of 30,000 characters` : "Read in memory, never saved"; };
-  text.value = draft; typed();
-  let busy = false;
-  const run = async (job, what) => {
-    if (busy) return;
-    busy = true; send.disabled = true; form.classList.add("busy"); thread.innerHTML = turn("Reading each line…", true);
-    try {
-      const r = await job();
-      if (!form.isConnected) return;
-      thread.innerHTML = `<div class="turn me">${sent(r, what)}</div>${turn(answer(r))}${report(r)}`; wireReport(r);
-      if (!calm) { animate($$(".turn", thread), { opacity: [0, 1], y: [12, 0] }, { duration: 0.35, delay: stagger(0.12) }); animate($$(".crit", thread), { opacity: [0, 1] }, { duration: 0.35, delay: stagger(0.03, { startDelay: 0.2 }) }); }
-      $(".turn", thread).scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-    } catch (e) { if (form.isConnected) thread.innerHTML = turn(`<span class="error">${esc(e.message)}</span>`); }
-    busy = false; form.classList.remove("busy"); typed();
-  };
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    const what = text.value.trim(), trial = what.match(/^(?:https:\/\/(?:www\.)?clinicaltrials\.gov\/\S*?)?(NCT\d{8})\S*$/i);
-    if (trial) { draft = ""; visitPage(to.trial(trial[1].toUpperCase())); }
-    else if (what) run(() => api("protocol", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: what }) }), what);
-  };
-  text.oninput = typed;
-  text.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing && (e.metaKey || e.ctrlKey || /^\s*NCT\d{8}\s*$/i.test(text.value))) { e.preventDefault(); form.requestSubmit(); } };
-  $("#sample").onclick = () => { text.value = SAMPLE; typed(); form.requestSubmit(); };
-  $("#attach").onclick = () => $("#file").click();
-  $("#file").onchange = async (e) => {
-    const f = e.target.files[0]; e.target.value = "";
-    if (!f) return;
-    const words = f.size > 120000 ? null : await f.text();
-    if (words == null || words.length > 30000 || words.includes("\u0000")) { thread.innerHTML = turn(`<span class="error">That file can't be read. Use a plain text file of up to 30,000 characters.</span>`); return; }
-    text.value = words; typed(); text.focus();
-  };
-  if (id) await run(() => load(`trial/${encodeURIComponent(id)}`), id);
+  if (!$(".window")) {
+    await show(`<section class="card window">
+      <header class="head"><span class="tile">${icon("chat")}</span><h1>Check a protocol</h1><button class="btn quiet" id="fresh" hidden>${icon("plus")}New check</button></header>
+      <div id="thread" class="talk" role="log" aria-label="Conversation" tabindex="0"></div>
+      <form id="ask" class="composer"><label class="sr" for="text">Eligibility criteria, or a trial number</label>
+        <textarea id="text" rows="2" maxlength="30000" spellcheck="false" placeholder="Paste eligibility criteria, or type a trial number"></textarea>
+        <div class="deck"><button type="button" class="round" id="attach" aria-label="Add a text file" title="Add a text file">${icon("clip")}</button><input type="file" id="file" accept=".txt,.md,text/plain" hidden>
+          <span class="small" id="size"></span><button class="send" aria-label="Send" disabled>${icon("up")}</button></div></form>
+      <div id="review" class="review"></div></section>`);
+    if (!current()) return;
+    const text = $("#text"), win = $(".window");
+    text.value = draft; count(); converse(); $("#ask").classList.toggle("busy", busy);
+    $("#ask").onsubmit = (e) => { e.preventDefault(); send(text.value); };
+    text.oninput = () => { draft = text.value; count(); };
+    // Enter sends a trial number or a short message. Criteria run over several lines, so they need Ctrl or Cmd.
+    text.onkeydown = (e) => {
+      if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+      if (e.metaKey || e.ctrlKey || (text.value.trim() && (short(text.value) || trialIn(text.value.trim())))) { e.preventDefault(); send(text.value); }
+    };
+    $("#fresh").onclick = () => {
+      if (busy) return;
+      talk = []; open = -1; draft = text.value = ""; $("#review").innerHTML = ""; count(); converse();
+      if (location.pathname !== "/check") history.pushState(null, "", "/check");
+      text.focus();
+    };
+    $("#attach").onclick = () => $("#file").click();
+    $("#file").onchange = (e) => { const f = e.target.files[0]; takeFile(f); e.target.value = ""; };
+    win.ondragover = (e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); win.classList.add("drop"); } };
+    win.ondragleave = (e) => { if (!win.contains(e.relatedTarget)) win.classList.remove("drop"); };
+    win.ondrop = (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); win.classList.remove("drop"); takeFile(e.dataTransfer.files[0]); } };
+  }
+  if (!id) {                         // the bare address: a pasted draft's review if there is one, else just the chat
+    const own = talk.findLastIndex((m) => m.r && !m.r.id);
+    if (own >= 0) openReview(own, true); else { open = -1; converse(); }
+  }
+  else if (/^NCT\d{8}$/i.test(id)) recall(id.toUpperCase());
+  else say(`<b>${esc(id.slice(0, 40))}</b>`, "That isn't a trial number. They look like NCT00805311.", true);
 }
 
 /* ---------- method ---------- */
@@ -506,7 +593,7 @@ async function method(current) {
   const e = s.evaluation, f = (v) => v.toFixed(2);
   const bar = (name, k, m) => `<div>${name}<div class="track" role="img" aria-label="Keywords ${f(k)}, Margin ${f(m)}" title="Keywords ${f(k)}, Margin ${f(m)}"><u style="left:${100 * Math.min(k, m)}%;width:${100 * Math.abs(m - k)}%"></u><i style="left:${100 * k}%"></i><b style="left:${100 * m}%"></b></div><span>${f(k)} to <b>${f(m)}</b></span></div>`;
   await show(`
-    <section class="title"><h1>How Margin works, and where it can be wrong</h1><p class="soft">Two public sources, one honest comparison, and a model that reads the criteria.</p></section>
+    <section class="title"><h1>How Margin works, and where it can be wrong</h1></section>
     <section class="card">
       <ol class="flow">
         <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-7 -4a4 4 0 1 1 8 0a4 4 0 1 1 -8 0M-12 10a9 9 0 0 1 18 0M6 -8a4 4 0 0 1 0 8M10 10a9 9 0 0 0 -4 -8"/></svg><h2>Who takes it</h2><strong class="fig">2021 to 23</strong><p>A US government survey of households, MEPS, covering every age and every kind of insurance. Drugs with fewer than 60 respondents are left out.</p><p class="small">Nursing homes aren't sampled, so the oldest users are under-counted.</p></li>
@@ -515,17 +602,17 @@ async function method(current) {
         <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-9 -11H4L9 -6V11H-9zM-4 0L-1 3L5 -4"/></svg><h2>What trials ask</h2><strong class="fig" data-count="${s.trials_read}">${num(s.trials_read)}</strong><p>trials read line by line. A small open language model, BGE-small, turns each criterion into numbers, and trained classifiers name the barriers it raises.</p><p class="small">Upper age limits are read by rule, not by the model.</p></li>
       </ol></section>
     <section class="two">
-      <div class="card"><h2>${icon("target")}How well it reads criteria</h2>
-        <p style="margin-top:6px">On ${e.test_criteria} criteria from trials it had never seen, it scored <strong>${f(e.model.f1)}</strong> F1 against <strong>${f(e.keywords.f1)}</strong> for keyword matching. The gain is between ${f(e.f1_gain_95ci[0])} and ${f(e.f1_gain_95ci[1])}, at 95% confidence.</p>
+      <div class="card">${head("target", "How well it reads criteria")}
+        <p>On ${e.test_criteria} criteria from trials it had never seen, it scored <strong>${f(e.model.f1)}</strong> F1 against <strong>${f(e.keywords.f1)}</strong> for keyword matching. The gain is between ${f(e.f1_gain_95ci[0])} and ${f(e.f1_gain_95ci[1])}, at 95% confidence.</p>
         <div class="eval">${bar("All barriers", e.keywords.f1, e.model.f1)}${Object.entries(e.per_barrier).map(([k, v]) => bar(LABEL[k], v.keywords[2], v.model[2])).join("")}</div>
         <p class="key small"><span><i class="k"></i>Keyword matching</span><span><i class="f"></i>Margin</span><span>F1 score, 0 to 1</span></p>
         <details><summary>See the numbers</summary><div class="scroll"><table><thead><tr><th>Barrier</th><th class="r">Examples</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th><th class="r">Keyword F1</th></tr></thead><tbody>
           ${Object.entries(e.per_barrier).map(([k, v]) => `<tr><td>${LABEL[k]}</td><td class="r">${v.n}</td><td class="r">${f(v.model[0])}</td><td class="r">${f(v.model[1])}</td><td class="r">${f(v.model[2])}</td><td class="r">${f(v.keywords[2])}</td></tr>`).join("")}
         </tbody></table></div></details></div>
-      <div class="side-stack" style="grid-template-columns:minmax(0,1fr)"><div class="card stack"><h2>${icon("warn")}What to keep in mind</h2>
+      <div class="side-stack" style="grid-template-columns:minmax(0,1fr)"><div class="card stack">${head("warn", "What to keep in mind")}
         <p class="note">${icon("warn")}<span><strong>No clinician has reviewed the labels.</strong> One AI-assisted annotator labelled ${e.train_criteria} training and ${e.test_criteria} test criteria. Some barriers have only a few test examples.</span></p>
         <p>The model misses about one barrier in four. Use it to start a conversation, not to approve a protocol.</p></div>
-      <div class="card stack"><h2>${icon("drop")}What we tested and dropped</h2>
+      <div class="card stack">${head("drop", "What we tested and dropped")}
         <p><strong>Medicare claims.</strong> An earlier version used them. Medicare mostly covers people over 65, so it overstated how old each drug's users are, and we replaced it.</p>
         <p><strong>A link to harm.</strong> We asked whether that earlier gap predicted more harm in older patients. Across eight versions of the test it didn't: where a link appeared it was weak, ran the other way, and vanished among the drugs with the most reports.</p></div></div>
     </section>`);
@@ -591,8 +678,10 @@ async function route() {
     else if (page === "method") await method(current);
     else await overview(current);
   } catch (e) {
-    if (current()) await show(`<section class="card stack" style="margin-top:4vh"><h1>${esc(page === "drug" ? `Nothing for “${arg}”` : "That didn't load")}</h1>
-      <p class="error">${esc(e.message)}</p><div class="row"><button class="btn" data-find>${icon("search")}Find a drug</button><a href="/">See all drugs</a></div></section>`);
+    const broken = e.constructor !== Error;         // a fault of ours, not a message for the reader
+    if (broken) console.error(e);
+    if (current()) await show(`<section class="card stack" style="margin-top:4vh"><h1>${esc(page === "drug" && !broken ? `Nothing for “${arg}”` : "That didn't load")}</h1>
+      <p class="error">${esc(broken ? "Something went wrong on this page. Reload it, or start from the list of drugs." : e.message)}</p><div class="row"><button class="btn" data-find>${icon("search")}Find a drug</button><a href="/">See all drugs</a></div></section>`);
   }
 }
 function visitPage(path) {

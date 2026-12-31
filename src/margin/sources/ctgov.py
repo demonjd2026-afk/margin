@@ -77,9 +77,11 @@ class Trial:
 
         ClinicalTrials.gov free-text search matches studies that merely mention
         a drug (as background therapy, a comparator in prose, or an exclusion).
-        Requiring it to appear in an intervention name removes those.
+        Requiring it to appear in an intervention name removes those. For a
+        combination ("sacubitril and valsartan") every part has to appear.
         """
-        return any(names_ingredient(name, ingredient) for name in self.interventions)
+        return all(any(names_ingredient(name, part) for name in self.interventions)
+                   for part in ingredient.split(" and "))
 
 
 # Words that, placed directly before an ingredient, name a different drug.
@@ -193,9 +195,9 @@ def trials_for(ingredient: str, *, limit: int | None = 1000,
     token = None
     while True:
         params = {
-            "query.intr": ingredient,
+            "query.intr": ingredient.replace(" and ", " AND "),
             "filter.advanced": "AREA[StudyType]INTERVENTIONAL",
-            "pageSize": 500,
+            "pageSize": 500 if limit is None else 100,       # a live server has little memory to spare
             "fields": FIELDS,
         }
         if token:

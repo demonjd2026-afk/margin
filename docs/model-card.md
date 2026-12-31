@@ -37,3 +37,11 @@ condition as if it were an exclusion.
 
 **Use.** Prompts for a study team to reconsider wording. Not for deciding
 whether a person is eligible, and not clinical advice.
+
+## A rule after the model
+
+An inclusion line that only names a disease the trial studies, such as "on
+maintenance hemodialysis", is an entry requirement and not a barrier. Kidney and
+heart flags on inclusion lines are kept only where the line also sets a limit.
+This was added after the evaluation above, so the reported scores are for the
+model alone. On the labelled lines it removed four wrong flags and no right ones.
