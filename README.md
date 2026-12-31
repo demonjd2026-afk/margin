@@ -2,6 +2,8 @@
 
 **Who gets left out of drug trials, and which criteria could keep them out.**
 
+[Live product](https://margin-ffjs.onrender.com/) | [Presentation](https://demonjd2026-afk.github.io/margin/) | [Presentation as PDF](docs/margin-deck.pdf)
+
 Older people take most medicines. Trials often test those medicines on younger
 people. Margin does two things about it:
 
