@@ -58,6 +58,20 @@ app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"]
 )
 
+
+@app.middleware("http")
+async def no_store_static(request, call_next):
+    """Keep the browser from serving a stale interface.
+
+    The API's own answers are safe to cache, but a cached stylesheet or
+    script paired with a fresh document produces a half-rendered page that
+    looks like a bug in the app rather than in the cache.
+    """
+    response = await call_next(request)
+    if not request.url.path.startswith("/api"):
+        response.headers["Cache-Control"] = "no-store, must-revalidate"
+    return response
+
 _snapshot: list[dict] = []
 _by_key: dict[str, dict] = {}
 _live_cache: dict[str, dict] = {}
