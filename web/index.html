@@ -3,197 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Margin — the evidence gap, drug by drug</title>
-<meta name="description" content="Who takes a drug, and who was it tested on? Margin measures the distance between the two, from Medicare Part D, ClinicalTrials.gov and openFDA.">
+<title>Margin — evidence coverage by drug</title>
+<meta name="description" content="Who a medicine was tested on, against who actually takes it. Built from Medicare Part D, ClinicalTrials.gov and openFDA.">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='42' height='42' rx='11' fill='none' stroke='%23e0714a' stroke-width='2.5' stroke-dasharray='5 4'/%3E%3Crect x='13' y='13' width='22' height='22' rx='6' fill='%2319a49b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='none' stroke='%23d08a2c' stroke-width='2' stroke-dasharray='4 3'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%232e9fb8'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<!-- the mark: a dashed boundary is everyone treated, the solid core is who was
-     tested, and the band between them is the margin -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="mark">
-      <rect x="3" y="3" width="42" height="42" rx="11" fill="none"
-            stroke="var(--clay)" stroke-width="2.6" stroke-dasharray="5 4"/>
-      <rect x="13" y="13" width="22" height="22" rx="6" fill="var(--teal)"/>
-    </g>
-  </defs>
-</svg>
+<!-- the dashed boundary is everyone treated, the solid core is who was
+     tested; the band between them is the margin -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mark">
+    <rect x="2" y="2" width="28" height="28" rx="7" fill="none"
+          stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="9" y="9" width="14" height="14" rx="4" fill="var(--accent)"/>
+  </g>
+</defs></svg>
 
-<div id="loader">
-  <div style="display:flex;flex-direction:column;align-items:center">
-    <svg class="loader-mark" viewBox="0 0 48 48"><use href="#mark"/></svg>
-    <div class="loader-bar"><i></i></div>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32"><use href="#mark"/></svg>
+    <div>
+      <div class="bn">MARGIN</div>
+      <div class="bs">Evidence coverage by drug</div>
+    </div>
   </div>
-</div>
 
-<div class="bg" aria-hidden="true">
-  <div class="wash w1"></div><div class="wash w2"></div><div class="wash w3"></div>
-  <div class="flute"></div><div class="grain"></div>
-</div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+    </svg>
+    <input id="q" type="text" autocomplete="off" spellcheck="false"
+           placeholder="Search any drug — generic or brand name" aria-label="Search a drug">
+    <kbd>↵</kbd>
+  </div>
 
-<div class="shell">
-
-<header>
-  <a class="brand" href="#top" style="text-decoration:none;color:inherit">
-    <svg viewBox="0 0 48 48"><use href="#mark"/></svg>
-    <span class="bt">
-      <span class="bn">Margin</span>
-      <span class="bs">The evidence gap, drug by drug</span>
-    </span>
-  </a>
-  <div class="hgroup">
-    <div class="hstat">
-      <span><b id="hsDrugs">—</b> drugs indexed</span>
-      <span>median gap <b id="hsGap">—</b></span>
-      <span><b id="hsWide">—</b> over 30 points</span>
+  <div class="tb-right">
+    <div class="status">
+      <span class="dot"></span>
+      <span id="stat">Part D 2023 · <b id="nDrugs">—</b> indexed · live lookup on</span>
     </div>
     <button class="iconbtn" id="theme" title="Light or dark" aria-label="Switch theme">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
         <circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
       </svg>
     </button>
   </div>
 </header>
 
-<main id="top">
+<div class="shell">
 
-  <section class="hero rail">
-    <div class="eyebrow">Medicare Part D · ClinicalTrials.gov · openFDA</div>
-    <h1>Was this drug ever tested on <span class="q">someone like you?</span></h1>
-    <p class="sub">
-      Most prescriptions in America are written for people over 65. Many of the trials
-      behind those prescriptions declined to enrol anyone that age. Margin measures the
-      distance between the two, one drug at a time, from the public record.
-    </p>
-
-    <div class="searchwrap">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <input id="q" type="text" placeholder="Enter a drug — digoxin, furosemide, lecanemab…"
-               autocomplete="off" spellcheck="false" aria-label="Drug name">
-        <button class="go" id="go">Check</button>
+  <aside class="railpane">
+    <div class="railhead">
+      <div class="railtitle">
+        <h2>Cohort</h2><span id="railCount">—</span>
       </div>
-      <div class="suggest">
-        <button class="chip" data-drug="digoxin">Digoxin</button>
-        <button class="chip" data-drug="furosemide">Furosemide</button>
-        <button class="chip" data-drug="donepezil">Donepezil</button>
-        <button class="chip" data-drug="estradiol">Estradiol</button>
-        <button class="chip" data-drug="lecanemab">Lecanemab — fetched live</button>
+      <div class="filters">
+        <button class="fbtn on" data-filter="gap">Widest gap</button>
+        <button class="fbtn" data-filter="volume">Most used</button>
+        <button class="fbtn" data-filter="covered">Best covered</button>
       </div>
     </div>
+    <div class="raillist" id="rail"></div>
+  </aside>
 
-    <div class="result" id="result"></div>
-  </section>
-
-  <section class="block rail reveal">
-    <div class="shead">
-      <h2>Where the evidence runs out first</h2>
-      <p>The widest gaps among the highest-volume drugs in Medicare Part D. Select any row
-         to open it.</p>
+  <main class="main">
+    <div class="wrap" id="work">
+      <div class="panel"><div class="empty">Loading the cohort…</div></div>
     </div>
-  </section>
-
-  <div class="tablewrap reveal">
-    <table>
-      <thead>
-        <tr>
-          <th>Drug</th><th>Treated 65+</th><th>Trials admitting 75</th>
-          <th>Gap</th><th>Adult trials</th><th>Prescriptions</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-
-  <section class="block rail reveal">
-    <div class="shead">
-      <h2>How the number is built</h2>
-      <p>Three public sources, one comparison, and a claim we tested and did not keep.</p>
-    </div>
-
-    <div class="grid3">
-      <div class="mcard">
-        <span class="n">01 · Treated</span>
-        <h3>Who actually takes it</h3>
-        <p>Medicare Part D national claims, by drug, with the share written for
-           beneficiaries aged 65 and over. Part D covers Medicare, so this is a floor on
-           how elderly real use is, not a population estimate.</p>
-      </div>
-      <div class="mcard c2">
-        <span class="n">02 · Tested</span>
-        <h3>Who the trials enrolled</h3>
-        <p>Interventional studies that genuinely intervene with the drug, restricted to
-           those covering an adult population, scored by whether their declared age window
-           would admit a 75-year-old. Paediatric studies are excluded rather than counted
-           as restrictive adult evidence.</p>
-      </div>
-      <div class="mcard c3">
-        <span class="n">03 · Live</span>
-        <h3>Anything not yet indexed</h3>
-        <p>A drug outside the index is assembled on request from the same three sources
-           and cached. The live path runs the identical code as the batch build, so an
-           answer never depends on the route that produced it.</p>
-      </div>
-    </div>
-
-    <div class="callout">
-      <h3>A claim we tested and dropped</h3>
-      <p>The obvious hypothesis is that a wider evidence gap shows up as more harm among
-         older patients. We tested it across eight specifications, controlling for how
-         elderly each drug's real use already is.</p>
-      <p>It did not hold. The association looked significant in the headline specification
-         and then collapsed when restricted to the drugs with the most reports — precisely
-         where the data is strongest. An effect that vanishes where evidence is best is
-         noise, so <b>Margin reports a null result</b> and makes no causal claim. The gap
-         itself is arithmetic over public records and stands on its own.</p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="fmeta">
-    <p class="src">
-      <b>Sources.</b> Medicare Part D Prescribers by Geography and Drug, CMS, release year 2023 ·
-      ClinicalTrials.gov API v2 · openFDA drug adverse event endpoint (FAERS).<br>
-      <b>Not medical advice.</b> This tool describes the evidence base behind a medicine. It does
-      not evaluate whether any drug is appropriate for any person, and nothing here should
-      change a prescription.
-    </p>
-  </div>
-
-  <div class="flinks">
-    <a class="flink" href="https://www.linkedin.com/in/jayanth-dolai-7b115213a/"
-       target="_blank" rel="noopener noreferrer">
-      <span class="fico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8" r="3.4"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>
-        </svg>
-      </span>
-      <span class="ftxt"><b>Jayanth Dolai</b><i>Built by · LinkedIn</i></span>
-    </a>
-
-    <a class="flink" href="https://beyondtomorrowsummit.com/"
-       target="_blank" rel="noopener noreferrer">
-      <span class="fico alt">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 18.5 9.4 9l3.5 4.6L16.1 9l4.9 9.5z"/><path d="M2.6 21.4h18.8"/>
-          <circle cx="18.2" cy="4.4" r="1.9"/>
-        </svg>
-      </span>
-      <span class="ftxt"><b>BeyondTomorrow Summit</b><i>Chapter 02 · Healthcare Tech</i></span>
-    </a>
-  </div>
-</footer>
+  </main>
 
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>
