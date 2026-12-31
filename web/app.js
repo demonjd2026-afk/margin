@@ -10,6 +10,7 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const num = (v) => Number(v).toLocaleString("en-US");
 const pct = (v) => `${Math.round(v)}%`;
+const apart = (users, trials) => Math.round(users) - Math.round(trials);     // so what is shown always adds up
 const big = (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : num(Math.round(v / 1000) * 1000);
 const to = { drug: (k) => `/drug/${encodeURIComponent(k)}`, trial: (id) => `/check/${encodeURIComponent(id)}` };
 
@@ -42,9 +43,9 @@ async function api(path, options) {
   try { res = await fetch(`/api/${path}`, options); }
   catch { throw new Error("Can't reach the Margin service. Check your connection and try again."); }
   const body = await res.json().catch(() => null);
-  if (!res.ok) {
-    throw new Error(typeof body?.detail === "string" ? body.detail
-      : "Paste at least 20 characters, and no more than 30,000.");
+  if (!res.ok || body == null) {
+    throw new Error(typeof body?.detail === "string" && res.status !== 500 ? body.detail
+      : "Margin didn't answer. It may be waking up, so try again in a few seconds.");
   }
   return body;
 }
@@ -87,20 +88,27 @@ const inks = () => (document.documentElement.dataset.theme === "dark"
   : { old: "#f7a600", young: "#2b8f9b", trialGlass: "#6fc3cb", userGlass: "#ffc766", band: "#0a6673" });
 const capsule = (label) => `<div class="pill"><canvas id="pill" role="img" aria-label="${esc(label)}"></canvas>
   <div class="halves"><div><strong class="fig" id="pt"></strong><span>65 or over<br>in its trials</span></div><b class="apart" id="pa"></b><div><strong class="fig o" id="pu"></strong><span>65 or over<br>among users</span></div></div></div>`;
+// The same capsule drawn flat, for a browser without 3D: each half is 50 people.
+function flat(canvas, trials, users) {
+  canvas.parentNode.querySelector(".flat")?.remove();
+  const half = (share) => `<div>${Array.from({ length: 50 }, (_, i) => `<i class="${i < Math.round(share / 2) ? "old" : ""}"></i>`).join("")}</div>`;
+  canvas.insertAdjacentHTML("afterend", `<div class="flat" role="img" aria-label="${esc(canvas.getAttribute("aria-label"))}">${half(trials)}${half(users)}</div>`);
+}
 async function fillCapsule(trials, users) {
-  const canvas = $("#pill"), apart = Math.round(users - trials);
-  $("#pa").textContent = apart > 0 ? `${apart} points apart` : "No shortfall";
+  const canvas = $("#pill"), gap = apart(users, trials);
+  $("#pa").textContent = gap > 0 ? `${gap} point${gap === 1 ? "" : "s"} apart` : "No shortfall";
   for (const [id, v] of [["#pt", trials], ["#pu", users]]) {
     const el = $(id), from = parseInt(el.textContent, 10) || 0;
     if (calm) el.textContent = pct(v); else animate(from, v, { duration: 0.8, onUpdate: (n) => { el.textContent = pct(n); } });
   }
+  if (canvas.hidden) return flat(canvas, trials, users);
   if (!pill || pill.canvas !== canvas) {
     pill?.destroy(); pill = null;
     try {
       const { mount } = await import("/vendor/capsule.js");
       if (!canvas.isConnected) return;
       pill = Object.assign(mount(canvas, { still: calm }), { canvas }); pill.paint(inks());
-    } catch { canvas.hidden = true; return; }      // no WebGL: the figures below still tell the story
+    } catch { canvas.hidden = true; flat(canvas, trials, users); return; }
   }
   pill.show(trials, users);
 }
@@ -289,12 +297,12 @@ async function overview(current) {
   const widest = Math.max(...rows.map((d) => d.gap));
   const table = () => {
     const q = $("#filter").value.trim().toLowerCase();
-    found = rows.filter((d) => d.name.toLowerCase().includes(q) && (!only || d.verdict === only)).sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : a[sort] - b[sort]) * (down ? -1 : 1));
+    found = rows.filter((d) => d.name.toLowerCase().includes(q) && (!only || d.verdict === only)).sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : (sort === "gap" ? apart(a.users65, a.enrolled65) - apart(b.users65, b.enrolled65) : 0) || a[sort] - b[sort]) * (down ? -1 : 1));
     const per = size || found.length || 1, pages = Math.max(1, Math.ceil(found.length / per)); page = Math.min(page, pages - 1);
     $("#rows").innerHTML = found.slice(page * per, (page + 1) * per).map((d) => {
       const lo = Math.min(d.users65, d.enrolled65), hi = Math.max(d.users65, d.enrolled65), no = d.verdict === "unclear", band = ([a, b], c) => `<s style="left:${a}%;width:${Math.max(0.6, b - a)}%;--c:var(--${c})"></s>`;
       return `<tr data-go="${to.drug(d.key)}"><td><a href="${to.drug(d.key)}">${esc(d.name)}</a><small>${big(d.users)} US adults a year</small></td>
-        <td><div class="gap ${no ? "no" : ""}"><b>${Math.round(d.gap)}</b><i style="--v:${Math.max(0, d.gap) / widest * 100}%"></i></div></td>
+        <td><div class="gap ${no ? "no" : ""}"><b>${apart(d.users65, d.enrolled65)}</b><i style="--v:${Math.max(0, d.gap) / widest * 100}%"></i></div></td>
         <td class="wide"><div class="track">${band(d.enrolled_ci, "teal")}${band(d.users_ci, "old")}<u style="left:${lo}%;width:${hi - lo}%"></u><i style="left:${d.users65}%"></i><b style="left:${d.enrolled65}%"></b></div></td>
         <td class="r">${pct(d.enrolled65)}</td><td class="r">${pct(d.users65)}</td><td class="r wide">${num(d.trials)}</td><td class="wide">${badge(d)}</td><td class="wide">${icon("go", "go")}</td></tr>`;
     }).join("") || `<tr><td colspan="8">No drug here matches that.${q ? ` <a href="${to.drug(q)}">Look up “${esc(q)}” live</a>` : ""}</td></tr>`;
@@ -322,7 +330,7 @@ async function overview(current) {
 function says(d) {
   if (!d.enrolled) return "Too few of its trials posted participants' ages to compare, but the criteria can still be read.";
   if (!d.users) return "The national survey has too few people taking this drug to say who uses it.";
-  if (d.verdict === "under") return `Older people are ${Math.round(d.gap)} points scarcer in its trials than among the people who take it.`;
+  if (d.verdict === "under") return `Older people are ${apart(d.users.share65, d.enrolled.share65)} points scarcer in its trials than among the people who take it.`;
   if (d.verdict === "over") return "Older people are better represented in its trials than among the people who take it.";
   return "The two estimates overlap, so this isn't clear evidence of a difference.";
 }
@@ -341,14 +349,15 @@ function dial(t, u) {
     ${Array.from({ length: 51 }, (_, i) => { const big5 = i % 5 === 0; return `<path d="M${point(i * 2, 225)}L${point(i * 2, big5 ? 238 : 231)}" stroke="var(--${big5 ? "ink-3" : "rim"})" stroke-width="2"/>`; }).join("")}
     ${[0, 50, 100].map((v) => { const [x, y] = point(v, 200); return `<text x="${x}" y="${v === 50 ? 14 : y + 32}" text-anchor="middle">${v}%</text>`; }).join("")}
     ${side(t, "--teal", 200)}${side(u, "--old", 200)}
-    <text x="280" y="212" text-anchor="middle" style="font:700 66px Figtree;fill:var(--ink);letter-spacing:-3px">${Math.round(u.share65 - t.share65)}</text><text x="280" y="240" text-anchor="middle">points apart</text></svg>`;
+    <text x="280" y="212" text-anchor="middle" style="font:700 66px Figtree;fill:var(--ink);letter-spacing:-3px">${apart(u.share65, t.share65)}</text><text x="280" y="240" text-anchor="middle">points apart</text></svg>`;
 }
 
 async function drug(name, current) {
-  const slow = setTimeout(() => current() && show(`<section class="card stack" style="margin-top:4vh">${head("search", `Reading ${esc(name)}'s trials now`)}<p class="soft">It isn't in the index yet, so its trials are being fetched from ClinicalTrials.gov and read by the model.</p></section>`), 350);
+  const slow = setTimeout(() => current() && show(`<section class="card stack" style="margin-top:4vh">${head("search", `Reading ${esc(name)}'s trials now`)}<p class="soft">It isn't in the index yet, so its trials are being fetched from ClinicalTrials.gov and read by the model. This can take up to a minute.</p></section>`), 350);
   let d, s;
   try { [d, s] = await Promise.all([load(`drug/${encodeURIComponent(name)}`), load("summary")]); } finally { clearTimeout(slow); }
   if (!current()) return;
+  document.title = `${d.name} | Margin`;
   const top = Object.entries(d.barriers).sort((a, b) => b[1] - a[1]), both = d.users && d.enrolled, under = d.verdict === "under";
   const useNote = d.users && `About ${big(d.users.users)} US adults a year, from ${num(d.users.people)} survey respondents, 2021 to 2023.`;
   const triNote = d.enrolled && `${num(d.enrolled.people)} participants in the ${num(d.enrolled.trials)} patient trials that posted ages.`;
@@ -491,7 +500,7 @@ function openReview(i, quiet) {
   if (!quiet) follow();
 }
 const ready = () => { const b = $("#ask .send"); if (b) b.disabled = busy || !$("#text").value.trim(); };
-const count = () => { const n = $("#text").value.length; $("#size").textContent = n ? `${num(n)} of 30,000 characters` : "Read in memory, never saved"; ready(); };
+const count = () => { const t = $("#text"), n = t.value.length; if (!CSS.supports("field-sizing", "content")) { t.style.height = "auto"; t.style.height = `${t.scrollHeight}px`; } $("#size").textContent = n ? `${num(n)} of 30,000 characters` : "Read in memory, never saved"; ready(); };
 const say = (me, it, bad) => { talk.push({ me }, { it, bad }); converse(); follow(); };
 
 async function ask(me, job, name) {
@@ -499,10 +508,11 @@ async function ask(me, job, name) {
   busy = true;
   const wait = { it: "Reading each line…", wait: true };
   talk.push({ me }, wait); converse(); follow(); ready(); $("#ask")?.classList.add("busy");
+  const patience = setTimeout(() => { wait.it = "Still reading. A long protocol can take up to a minute here."; if ($("#thread")) converse(); }, 6000);
   let next;
   try { const r = await job(); next = { it: answer(r), r: { ...r, name } }; }
   catch (e) { next = { it: esc(e.message), bad: true }; }
-  busy = false;
+  clearTimeout(patience); busy = false;
   const at = talk.indexOf(wait);
   if (at < 0) return;
   talk[at] = next;
@@ -596,7 +606,7 @@ async function method(current) {
     <section class="title"><h1>How Margin works, and where it can be wrong</h1></section>
     <section class="card">
       <ol class="flow">
-        <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-7 -4a4 4 0 1 1 8 0a4 4 0 1 1 -8 0M-12 10a9 9 0 0 1 18 0M6 -8a4 4 0 0 1 0 8M10 10a9 9 0 0 0 -4 -8"/></svg><h2>Who takes it</h2><strong class="fig">2021 to 23</strong><p>A US government survey of households, MEPS, covering every age and every kind of insurance. Drugs with fewer than 60 respondents are left out.</p><p class="small">Nursing homes aren't sampled, so the oldest users are under-counted.</p></li>
+        <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-7 -4a4 4 0 1 1 8 0a4 4 0 1 1 -8 0M-12 10a9 9 0 0 1 18 0M6 -8a4 4 0 0 1 0 8M10 10a9 9 0 0 0 -4 -8"/></svg><h2>Who takes it</h2><strong class="fig">2021 to 23</strong><p>A US government survey of households, MEPS, covering every age and every kind of insurance. Drugs with fewer than 60 respondents are left out.</p><p class="small">Nursing homes aren't sampled, so the oldest users are under-counted. The drugs compared are Medicare's most used single-ingredient prescriptions; any other can be looked up, but isn't counted here.</p></li>
         <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-9 -11H9V11H-9zM-4 -4H4M-4 1H4M-4 6H1"/></svg><h2>Who took part</h2><strong class="fig" data-count="${s.participants_with_ages}">${num(s.participants_with_ages)}</strong><p>participants with posted ages, in ${num(s.trials_with_ages)} trials. Healthy-volunteer and phase 1 studies are excluded, because they recruit younger people by design.</p><p class="small">Only ${pct(100 * s.trials_with_ages / s.patient_trials)} of ${num(s.patient_trials)} patient trials posted ages in the standard table, and they may differ from the rest.</p></li>
         <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-11 8H11M-8 8V0M0 8V-10M8 8V-4"/></svg><h2>Is the gap real</h2><strong class="fig">${s.under} of ${s.compared}</strong><p>drugs show a clear shortfall. Margin claims a difference only where the two 95% intervals don't touch.</p><p class="small">Trials run worldwide and the survey is of the US. A gap doesn't show that a drug is unsafe.</p></li>
         <li><svg class="node" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="halo" r="30"/><circle r="24"/><path d="M-9 -11H4L9 -6V11H-9zM-4 0L-1 3L5 -4"/></svg><h2>What trials ask</h2><strong class="fig" data-count="${s.trials_read}">${num(s.trials_read)}</strong><p>trials read line by line. A small open language model, BGE-small, turns each criterion into numbers, and trained classifiers name the barriers it raises.</p><p class="small">Upper age limits are read by rule, not by the model.</p></li>
@@ -606,7 +616,7 @@ async function method(current) {
         <p>On ${e.test_criteria} criteria from trials it had never seen, it scored <strong>${f(e.model.f1)}</strong> F1 against <strong>${f(e.keywords.f1)}</strong> for keyword matching. The gain is between ${f(e.f1_gain_95ci[0])} and ${f(e.f1_gain_95ci[1])}, at 95% confidence.</p>
         <div class="eval">${bar("All barriers", e.keywords.f1, e.model.f1)}${Object.entries(e.per_barrier).map(([k, v]) => bar(LABEL[k], v.keywords[2], v.model[2])).join("")}</div>
         <p class="key small"><span><i class="k"></i>Keyword matching</span><span><i class="f"></i>Margin</span><span>F1 score, 0 to 1</span></p>
-        <details><summary>See the numbers</summary><div class="scroll"><table><thead><tr><th>Barrier</th><th class="r">Examples</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th><th class="r">Keyword F1</th></tr></thead><tbody>
+        <details><summary>See the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Scores by barrier"><table><thead><tr><th>Barrier</th><th class="r">Examples</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th><th class="r">Keyword F1</th></tr></thead><tbody>
           ${Object.entries(e.per_barrier).map(([k, v]) => `<tr><td>${LABEL[k]}</td><td class="r">${v.n}</td><td class="r">${f(v.model[0])}</td><td class="r">${f(v.model[1])}</td><td class="r">${f(v.model[2])}</td><td class="r">${f(v.keywords[2])}</td></tr>`).join("")}
         </tbody></table></div></details></div>
       <div class="side-stack" style="grid-template-columns:minmax(0,1fr)"><div class="card stack">${head("warn", "What to keep in mind")}
@@ -628,7 +638,7 @@ function suggest(all) {
   if (/^NCT\d{8}$/.test(id)) options.push([`Check trial ${id}`, "ClinicalTrials.gov", to.trial(id)]);
   options.push(...all.filter((d) => d.name.toLowerCase().includes(low))
     .sort((a, b) => b.name.toLowerCase().startsWith(low) - a.name.toLowerCase().startsWith(low) || b.users - a.users).slice(0, q ? 7 : 5)
-    .map((d) => [d.name, d.gap == null ? "criteria only" : `${pct(d.enrolled65)} in trials, ${pct(d.users65)} taking it`, to.drug(d.key)]));
+    .map((d) => [d.name, d.gap == null ? `${num(d.trials)} trials` : `${pct(d.enrolled65)} in trials, ${pct(d.users65)} taking it`, to.drug(d.key)]));
   if (q && !options.some((o) => o[0].toLowerCase() === low) && !/^NCT/.test(id)) options.push([`Look up “${q}”`, "brand names work too", to.drug(low)]);
   options.push(...[["Check a protocol", "page", "/check"], ["Method", "page", "/method"]].filter((o) => o[0].toLowerCase().includes(low)));
   at = 0;
@@ -671,12 +681,13 @@ async function route() {
   try { arg = decodeURIComponent(raw); } catch { /* a malformed link: use it as typed */ }
   const nav = { "": "drugs", drug: "drugs", check: "check", method: "method" }[page];
   $$("[data-nav]").forEach((a) => (a.dataset.nav === nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  document.title = `${{ drug: arg, check: "Check a protocol", method: "Method" }[page] || "Who gets left out of drug trials"} | Margin`;
+  document.title = `${{ "": "Who gets left out of drug trials", drug: arg, check: "Check a protocol", method: "Method" }[page] ?? "Page not found"} | Margin`;
   try {
     if (page === "drug" && arg) await drug(arg, current);
     else if (page === "check") await check(arg, current);
     else if (page === "method") await method(current);
-    else await overview(current);
+    else if (!page) await overview(current);
+    else await show(`<section class="card stack" style="margin-top:4vh"><h1>There's no page here</h1><p class="soft">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">See all drugs</a><a href="/check">Check a protocol</a></div></section>`);
   } catch (e) {
     const broken = e.constructor !== Error;         // a fault of ours, not a message for the reader
     if (broken) console.error(e);
@@ -686,7 +697,9 @@ async function route() {
 }
 function visitPage(path) {
   if (path !== location.pathname) history.pushState(null, "", path);
-  scrollTo({ top: 0, behavior: "instant" }); route();
+  scrollTo({ top: 0, behavior: "instant" });
+  // Screen readers follow focus, so move it to the page that opened.
+  route().then(() => { if (!view.contains(document.activeElement) && !palette.open) view.focus({ preventScroll: true }); });
 }
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href^='/']");

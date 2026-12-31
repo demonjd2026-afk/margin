@@ -20,12 +20,14 @@ model's main weakness; a clinician's review of the test set is the next step.
 **Selection.** Encoder, features and regularisation were chosen by five-fold
 cross-validation on the training set only. Compared: TF-IDF, MiniLM, BGE-small
 and S-PubMedBERT, each with and without the keyword signals. The test set was
-scored once, after that choice.
+scored after that choice. It was scored again when the encoder moved to reading
+one line at a time, so that a line always gets the same result; F1 went from
+0.77 to 0.76, and nothing was chosen from it.
 
 | Test set (417 criteria, 110 positive labels) | Precision | Recall | F1 |
 |---|---|---|---|
 | Keyword rules | 0.72 | 0.60 | 0.65 |
-| **Margin** | **0.81** | **0.73** | **0.77** |
+| **Margin** | **0.79** | **0.74** | **0.76** |
 
 F1 gain: 0.05 to 0.17 (95% bootstrap interval). Per-barrier results are in
 [`model-eval.json`](model-eval.json). Cognition has only 3 positive test
@@ -33,7 +35,7 @@ examples and frailty 7, so those two rows say little.
 
 **Known errors.** It misses named drugs with no other cue ("Use of MAOI") and
 terse discretion clauses ("in investigator's judgment"). It can flag a required
-condition as if it were an exclusion.
+condition as if it were an exclusion; the rule below catches some of these.
 
 **Use.** Prompts for a study team to reconsider wording. Not for deciding
 whether a person is eligible, and not clinical advice.

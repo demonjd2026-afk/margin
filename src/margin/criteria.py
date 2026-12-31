@@ -143,7 +143,7 @@ class Encoder:
         from tokenizers import Tokenizer
         fetch_encoder(folder)
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 2
+        options.intra_op_num_threads = 1       # a small server has less than one core
         # The runtime's own pool keeps the largest block it ever needed for each
         # input shape. On a small server that adds up, so allocate per run.
         options.enable_cpu_mem_arena = False
@@ -154,7 +154,10 @@ class Encoder:
         self._tokenizer.enable_truncation(160)
         self._tokenizer.enable_padding()
 
-    def __call__(self, texts: list[str], batch: int = 32) -> np.ndarray:
+    def __call__(self, texts: list[str], batch: int = 1) -> np.ndarray:
+        # One at a time, on purpose. The compressed model picks its number range
+        # from everything in a batch, so a line's result would depend on its
+        # neighbours. Alone, a line always reads the same, and nothing is padded.
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
         out = np.zeros((len(texts), 384), dtype=np.float32)
         for start in range(0, len(order), batch):

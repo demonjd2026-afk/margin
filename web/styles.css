@@ -112,6 +112,9 @@ kbd{font:600 .74rem/1 "Atkinson Next",sans-serif;box-shadow:inset 0 0 0 1px var(
 .lookup{display:flex;align-items:center;gap:11px;width:min(100%,430px);border:0;border-radius:14px;padding:7px 7px 7px 15px;text-align:left;color:var(--ink-3);background:var(--core);box-shadow:0 0 0 1px var(--rim),0 0 0 5px color-mix(in srgb,var(--shell),transparent 20%),var(--drop);transition:box-shadow .2s}
 .lookup:hover{box-shadow:0 0 0 1.5px var(--teal),0 0 0 5px color-mix(in srgb,var(--teal),transparent 84%)}.lookup span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill canvas{display:block;width:100%;height:clamp(230px,20vw,380px);touch-action:pan-y;cursor:grab}.pill canvas:active{cursor:grabbing}
+.flat{display:grid;grid-template-columns:1fr 1fr;width:min(100%,34rem);margin:14px auto 22px;border-radius:99rem;overflow:hidden;box-shadow:0 0 0 1px var(--rim),0 0 0 6px var(--shell)}
+.flat>div{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:26px 12px 26px 46px;background:var(--teal-soft)}.flat>div+div{padding:26px 46px 26px 12px;background:var(--old-soft);border-left:3px solid var(--teal)}
+.flat i{aspect-ratio:1;border-radius:50%;background:var(--young)}.flat .old{background:var(--old)}
 .halves{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
 .halves>div{display:flex;gap:12px;align-items:center}.halves>div:last-child{justify-content:flex-end}
 .halves .fig{color:var(--teal)}.halves .fig.o{color:var(--old-ink)}.halves span{color:var(--ink-2);font-size:var(--sm);line-height:1.35}
@@ -274,6 +277,7 @@ details th:first-child,details td:first-child{padding-left:0}
 mark{color:inherit;background:var(--old-soft);box-shadow:0 0 0 3px var(--old-soft);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .crit ul{list-style:none;padding:0;display:grid;gap:8px}.crit li{display:grid;grid-template-columns:28px 1fr;gap:0 10px;border-radius:11px;padding:9px 12px 10px 9px;background:var(--well);box-shadow:inset 0 0 0 1px var(--line)}
 .crit li .ico{width:28px;height:28px;padding:6px;border-radius:8px;background:var(--old-soft);color:var(--old-ink);box-shadow:inset 0 0 0 1px var(--old-rim);grid-row:span 2}.crit li strong{font:600 .9rem/1.4 Figtree,sans-serif}.crit li span{color:var(--ink-2);font-size:var(--sm);line-height:1.45}
+.opening{min-height:50vh;display:grid;place-items:center;max-width:none;color:var(--ink-3);animation:late .3s .5s both}@keyframes late{from{opacity:0}}
 .error{color:var(--bad);font-weight:600}
 
 /* method */
@@ -328,6 +332,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:.9rem;c
 }
 @media(max-width:760px){.foot-grid{grid-template-columns:minmax(0,1fr)}.wide{display:none}}
 @media(max-width:640px){
+  .flat>div{gap:3px;padding:16px 8px 16px 26px}.flat>div+div{padding:16px 26px 16px 8px}
   nav a .ico,.seg .ico{display:none}  :root{--r:16px;--bez:4px}
   .crit{grid-template-columns:1.4rem minmax(0,1fr)}.crit ul{grid-column:2;margin-top:8px}.sheet div{grid-template-columns:1rem 1fr}.sheet small{grid-column:2}.sheet small:empty{display:none}
   .flow,.side-stack{grid-template-columns:minmax(0,1fr)}.flow li{padding:0}
@@ -337,3 +342,5 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:.9rem;c
   .grid .head>*{width:100%}.search input{width:100%;font-size:1rem}.composer textarea,#pq{font-size:1rem}.grid td,.grid th{padding-inline:5px}.grid th{font-size:var(--xs)}.gap{grid-template-columns:auto}.gap i{display:none}.grid td small{display:none}.tip{width:14.5rem}.head [data-pick]{padding-inline:4px;font-size:var(--xs)}.starters{grid-template-columns:1fr}.review .head{flex-wrap:wrap}.window h1{flex-basis:7rem!important}.head>.seg,.head>.key{width:100%}
   .grid .head .seg{width:100%}.seg button{flex:1 1 auto;padding-inline:8px}
 }
+/* a phone on its side, or a page zoomed in: nothing may sit on top of the content */
+@media(max-height:520px){.bar,.composer{position:static!important}.window{height:auto;min-height:0}.talk,.pages{max-height:none}html{scroll-padding-top:12px}}

@@ -42,7 +42,7 @@ Open http://localhost:8000. The first start downloads a 34 MB open language mode
 | Who takes a drug | Medical Expenditure Panel Survey 2021-2023, all ages and insurers, survey-weighted |
 | Who was in its trials | Participant ages posted on ClinicalTrials.gov, pooled, with a bootstrap over trials |
 | When a gap is claimed | Only if the two 95% intervals do not touch |
-| Reading criteria | BGE-small embeddings and logistic heads: F1 0.77, keywords 0.65 ([model card](docs/model-card.md)) |
+| Reading criteria | BGE-small embeddings and logistic heads: F1 0.76, keywords 0.65 ([model card](docs/model-card.md)) |
 | Brand names | openFDA labels, then RxNorm |
 
 No API keys, no paid services. Draft protocols are read in memory and not stored.
@@ -61,6 +61,7 @@ pip install pandas scikit-learn
 python scripts/fetch_trials.py       # every trial for the cohort, about 2 minutes
 python scripts/train_barriers.py     # fit and score the classifier
 python scripts/build_evidence.py     # the snapshot the service loads
+python scripts/build_ready.py        # results prepared for common lookups
 ```
 
 Tests: `pip install pytest httpx && python -m pytest`
