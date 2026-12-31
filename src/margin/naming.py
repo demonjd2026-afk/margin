@@ -1,4 +1,4 @@
-"""Drug-name normalisation across three systems that name drugs differently.
+"""Drug-name normalisation across systems that name drugs differently.
 
 CMS reports dispensing names carrying a salt form ("Metformin Hcl",
 "Amlodipine Besylate"). ClinicalTrials.gov uses investigator free text.
@@ -7,9 +7,7 @@ common key.
 
 This module does the deterministic part: stripping salt forms, dosage words
 and punctuation. It is intentionally conservative - it never guesses between
-two different ingredients. Residual cases are handled by the embedding-based
-matcher in ``margin.matching``, which is only consulted when the deterministic
-key fails to resolve.
+two different ingredients.
 """
 from __future__ import annotations
 

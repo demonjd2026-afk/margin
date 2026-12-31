@@ -2,8 +2,11 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
 .DS_Store
-# Cached API responses: reproducible from the public sources, not source code.
+# Downloaded or rebuilt from public sources by the scripts.
 data/cache/
-data/*.log
-data/smoke.json
+data/meps/
+data/trials.jsonl.gz
+# Open encoder, fetched on first start.
+models/

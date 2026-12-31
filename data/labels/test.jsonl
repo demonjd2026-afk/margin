@@ -1,0 +1,417 @@
+{"id": 0, "nct": "NCT03016741", "section": "exclusion", "text": "Receipt of chemotherapy for prostate or other cancer within the past 12 months with residual cognitive deficits, or receipt of chemotherapy for mCRPC. Patients/physicians planning treatment with chemotherapy during the 12 month period of the investigation are also ineligible.", "labels": ["cognition"]}
+{"id": 1, "nct": "NCT06642623", "section": "exclusion", "text": "Subjects with contraindications to SGLT-2 inhibitors, i.e., kidney function disorders with estimated glomerular filtration (eGFR) <60 mL/min/1.73 m2, end stage renal disease (ESRD), or on dialysis", "labels": ["kidney"]}
+{"id": 2, "nct": "NCT01337440", "section": "exclusion", "text": "Hepatitis B or C", "labels": []}
+{"id": 3, "nct": "NCT02419118", "section": "inclusion", "text": "Accepted for a clinical trial with Daratumumab for myeloma", "labels": []}
+{"id": 4, "nct": "NCT02035891", "section": "inclusion", "text": "Voluntarily accept standardized treatment", "labels": []}
+{"id": 5, "nct": "NCT05320068", "section": "exclusion", "text": "Prophylaxis with oral vancomycin or any other agent with activity against C. difficile within the 70 days before the assessment for eligibility", "labels": ["medicines"]}
+{"id": 6, "nct": "NCT00002177", "section": "exclusion", "text": "Hemophilia, other bleeding disorder, or no accessible tonsillar or lymph node tissue.", "labels": []}
+{"id": 7, "nct": "NCT02057328", "section": "exclusion", "text": "Patients who present with normal ABPM values at the end of the 3-month period will be excluded from the study. Subjects diagnosed with white-coat hypertension [increased office BP values (SBP/DBP ≥ 140/90 mm Hg) combined with normal ABPM values (24h SBP/DBP < 130/80 mm Hg)] will also be excluded from the study.", "labels": []}
+{"id": 8, "nct": "NCT00401752", "section": "inclusion", "text": "Daily NSAID dose and type must have been stable for at least 2 weeks prior to the baseline endoscopy;orally;", "labels": []}
+{"id": 9, "nct": "NCT04580472", "section": "inclusion", "text": "suspected to undergo a single-staged repair including a skin flap or graft on the nose", "labels": []}
+{"id": 10, "nct": "NCT00905580", "section": "exclusion", "text": "Current therapy with pregabalin, gabapentin, or any opioid", "labels": ["medicines"]}
+{"id": 11, "nct": "NCT02849678", "section": "inclusion", "text": "Ages 18-80 years", "labels": []}
+{"id": 12, "nct": "NCT00253162", "section": "exclusion", "text": "Meets DSM-IV criteria for Schizoaffective Disorder or for rapid cycling", "labels": []}
+{"id": 13, "nct": "NCT05312255", "section": "exclusion", "text": "MODULE B (NUTRITION): Diabetic treated with glucose-lowering medications and/or insulin", "labels": ["medicines"]}
+{"id": 14, "nct": "NCT06380764", "section": "inclusion", "text": "Patients partially improved on conservative treatment and required a definitive pain relieving management;", "labels": []}
+{"id": 15, "nct": "NCT06878599", "section": "exclusion", "text": "Patient with history of traumatic skull base fracture.", "labels": []}
+{"id": 16, "nct": "NCT03663335", "section": "exclusion", "text": "high panel reactive antibodies> 20% or", "labels": []}
+{"id": 17, "nct": "NCT02609815", "section": "exclusion", "text": "DKA, HHS", "labels": []}
+{"id": 18, "nct": "NCT04342351", "section": "exclusion", "text": "eGFR < 30 mL/min/1.73m2 and/or serum potassium >5.2mmol/L;", "labels": ["kidney"]}
+{"id": 19, "nct": "NCT04038489", "section": "exclusion", "text": "Receipt of any systemic treatment for the current diagnosis of breast cancer (breast biopsy, excisional biopsy, or other local therapy is acceptable as long as residual disease is present and is appropriate for systemic chemotherapy and additional curative intent resection)", "labels": []}
+{"id": 20, "nct": "NCT01588743", "section": "exclusion", "text": "type 2 diabetes patients with intercurrent illness (ketoacidosis, infection or any other acute stress)", "labels": []}
+{"id": 21, "nct": "NCT01205997", "section": "exclusion", "text": "significant coexisting disease such as hepato-renal and cardiovascular disease", "labels": ["kidney", "heart"]}
+{"id": 22, "nct": "NCT01148264", "section": "exclusion", "text": "pregnancy", "labels": []}
+{"id": 23, "nct": "NCT01904149", "section": "exclusion", "text": "Patients not suitable for study treatments and rescue medication (RM) or those for whom non-steroidal anti-inflammatory drugs (NSAIDs), opioids, acetyl salicylic acid, pyrazolones or pyrazolidines are contraindicated.", "labels": []}
+{"id": 24, "nct": "NCT07703098", "section": "inclusion", "text": "Morning cortisol lower than 300 nmol/L.", "labels": []}
+{"id": 25, "nct": "NCT04760626", "section": "inclusion", "text": "Intensification with insulin is indicated to achieve glycaemic target (4.4-7.2 mmol/L, 80-130 mg/dL) at the discretion of the treating investigator.", "labels": []}
+{"id": 26, "nct": "NCT02516592", "section": "exclusion", "text": "Presence of any contraindication, warning, precaution, hypersensitivity in the approved prescribing information for salmeterol/fluticasone", "labels": []}
+{"id": 27, "nct": "NCT03560804", "section": "exclusion", "text": "Hemodymanic unstable patients", "labels": []}
+{"id": 28, "nct": "NCT01111552", "section": "exclusion", "text": "Participants who have received electroconvulsive therapy (ECT) in the last 10 years.", "labels": []}
+{"id": 29, "nct": "NCT07200544", "section": "inclusion", "text": "All adult patients who consents to the study and are undergoing Mohs micrographic surgery at the University of Oklahoma.", "labels": []}
+{"id": 30, "nct": "NCT00000197", "section": "inclusion", "text": "Please contact site for information.", "labels": []}
+{"id": 31, "nct": "NCT01376323", "section": "exclusion", "text": "Any concurrent serious illness (e.g., severe COPD, history of malignancy other than skin cancer within 5 years of initial diagnosis or with evidence of recurrence) that may interfere with a subject completing the study", "labels": ["cancer", "open_ended"]}
+{"id": 32, "nct": "NCT02642380", "section": "exclusion", "text": "Female patients who are nursing or pregnant, who may be pregnant, or who contemplate pregnancy during the study period.", "labels": []}
+{"id": 33, "nct": "NCT01686464", "section": "inclusion", "text": "with written consent form signed by themselves.", "labels": []}
+{"id": 34, "nct": "NCT02696720", "section": "exclusion", "text": "Pregnancy", "labels": []}
+{"id": 35, "nct": "NCT03597945", "section": "exclusion", "text": "open fracture", "labels": []}
+{"id": 36, "nct": "NCT00735748", "section": "exclusion", "text": "Weight less than 70% or more than 130% of ideal body weight", "labels": []}
+{"id": 37, "nct": "NCT04432714", "section": "exclusion", "text": "Active and severe infectious diseases", "labels": []}
+{"id": 38, "nct": "NCT07950540", "section": "exclusion", "text": "Radiotherapy for a non-head-and-neck malignancy.", "labels": ["cancer"]}
+{"id": 39, "nct": "NCT06283381", "section": "inclusion", "text": "Willingness to participate in the study and ability to comply and understand the study protocol.", "labels": []}
+{"id": 40, "nct": "NCT05165082", "section": "inclusion", "text": "EGFR inhibitors-induced paronychia", "labels": []}
+{"id": 41, "nct": "NCT07489872", "section": "exclusion", "text": "Patients who receive opioid or corticosteroid medication prior to surgery", "labels": ["medicines"]}
+{"id": 42, "nct": "NCT03859102", "section": "inclusion", "text": "Deemed appropriate for ERAS by Surgeon and Anaesthetist", "labels": []}
+{"id": 43, "nct": "NCT00008060", "section": "inclusion", "text": "WBC greater than 4,000/mm^3", "labels": []}
+{"id": 44, "nct": "NCT07757464", "section": "exclusion", "text": "Type 1 diabetes, latent autoimmune diabetes in adults, pancreatogenic diabetes or another specific diabetes type requiring insulin.", "labels": []}
+{"id": 45, "nct": "NCT06576375", "section": "exclusion", "text": "Patients with history of diabetes mellitus (Type 1 or 2).", "labels": []}
+{"id": 46, "nct": "NCT05618587", "section": "inclusion", "text": "Documented or self-reported positive test for COVID-19 ≥4 weeks prior to enrollment.", "labels": []}
+{"id": 47, "nct": "NCT02186847", "section": "exclusion", "text": "Patients with mixed small cell and non-small cell histologies", "labels": []}
+{"id": 48, "nct": "NCT05844930", "section": "exclusion", "text": "A history of significant trauma to the shoulder", "labels": []}
+{"id": 49, "nct": "NCT03128346", "section": "inclusion", "text": "patients undergoing cardiac surgical procedures performed by a single conventional median sternotomy, and first case of the day patient because early postoperative pain scores are difficult to obtain overnight for patients admitted to the ICU in the evening.", "labels": []}
+{"id": 50, "nct": "NCT04066179", "section": "exclusion", "text": "Hepatitis B, Hepatitis C, Human immunodeficiency Virus cases", "labels": []}
+{"id": 51, "nct": "NCT03401515", "section": "exclusion", "text": "Severe liver or kidney disease", "labels": ["kidney"]}
+{"id": 52, "nct": "NCT02324699", "section": "exclusion", "text": "No corticosteroids within prior 3 months (other than budesonide controlled ileal release)", "labels": ["medicines"]}
+{"id": 53, "nct": "NCT00916045", "section": "exclusion", "text": "Previous irradiation that precludes the safe administration of an additional dose of 200 cGy of total body irradiation (TBI).", "labels": []}
+{"id": 54, "nct": "NCT01817777", "section": "inclusion", "text": "Males and females of age >=18 years", "labels": []}
+{"id": 55, "nct": "NCT07631780", "section": "inclusion", "text": "Hospital admission due to WHF (≤24 h) with symptoms and signs of congestion (e.g., dyspnea, orthopnea, peripheral edema, weight gain, signs of pulmonary congestion) requiring intravenous diuretic therapy.", "labels": []}
+{"id": 56, "nct": "NCT00456014", "section": "inclusion", "text": "Currently depressed", "labels": []}
+{"id": 57, "nct": "NCT05041673", "section": "exclusion", "text": "Celiac disease.", "labels": []}
+{"id": 58, "nct": "NCT07013838", "section": "inclusion", "text": "Persistence of active disease or relapse despite treatment with GCs combined with a conventional synthetic or biologics immunosuppressive agent other than TNFi.", "labels": []}
+{"id": 59, "nct": "NCT06648525", "section": "inclusion", "text": "Have not received systemic anti-tumor treatment in the past;", "labels": []}
+{"id": 60, "nct": "NCT00044616", "section": "inclusion", "text": "Bipolar II Depression", "labels": []}
+{"id": 61, "nct": "NCT03251300", "section": "inclusion", "text": ">20 years", "labels": []}
+{"id": 62, "nct": "NCT03588572", "section": "exclusion", "text": "Decompensation of important organ function.", "labels": ["open_ended"]}
+{"id": 63, "nct": "NCT00032890", "section": "inclusion", "text": "40 years and above, both genders, who have clinical and radiographic osteoarthritis symptomatic for at least six months.", "labels": []}
+{"id": 64, "nct": "NCT00331344", "section": "inclusion", "text": "Life expectancy ≥ 12 weeks", "labels": ["function"]}
+{"id": 65, "nct": "NCT02429050", "section": "inclusion", "text": "Optimal pharmacological treatment, including including treatment with a combination of a long-acting muscarinic antagonist and an ultra-long-acting β-agonist;", "labels": []}
+{"id": 66, "nct": "NCT00087581", "section": "exclusion", "text": "Immunosuppressive therapy (except for 48 hours prior to transplantation and corticosteroid treatment) within previous 28 days for a first transplant and 3 months for a second transplant", "labels": ["medicines"]}
+{"id": 67, "nct": "NCT00302952", "section": "exclusion", "text": "Serum creatinine level greater than 1.5 mg/dL", "labels": ["kidney"]}
+{"id": 68, "nct": "NCT00926835", "section": "exclusion", "text": "insufficient information of past treatment for current depressive episode", "labels": []}
+{"id": 69, "nct": "NCT02532855", "section": "exclusion", "text": "Has a history of myocardial infarction, unstable angina, arterial revascularization, stroke, transient ischemic attack, heart failure within 3 months of Screening visit", "labels": ["heart"]}
+{"id": 70, "nct": "NCT07195149", "section": "inclusion", "text": "Intraoperative graft evaluation using transit time flow measurement in all grafts, normal flow in any graft is defined as mean graft flow > 15 mL/min with Pulsatility Index < 5", "labels": []}
+{"id": 71, "nct": "NCT02973035", "section": "exclusion", "text": "Significant renal disease manifested by serum creatinine > 2.5 mg/dL", "labels": ["kidney"]}
+{"id": 72, "nct": "NCT00149617", "section": "inclusion", "text": "Meets DSM-IV criteria for marijuana dependence", "labels": []}
+{"id": 73, "nct": "NCT03431194", "section": "inclusion", "text": "acute kidney injury", "labels": []}
+{"id": 74, "nct": "NCT05785065", "section": "exclusion", "text": "Cell therapies (including stem cell transplantation) within one year prior to screening", "labels": []}
+{"id": 75, "nct": "NCT01908062", "section": "inclusion", "text": "Be at least 18 years old.", "labels": []}
+{"id": 76, "nct": "NCT05902221", "section": "inclusion", "text": "Age: > or =18 years old;", "labels": []}
+{"id": 77, "nct": "NCT01171456", "section": "inclusion", "text": "Hemoglobin A1C > 6.1% six months postpartum", "labels": []}
+{"id": 78, "nct": "NCT04432220", "section": "exclusion", "text": "Malignant tumors that have not been completely cured", "labels": ["cancer"]}
+{"id": 79, "nct": "NCT00288951", "section": "inclusion", "text": "Adult subjects of either sex and any race 18 years or older with open-angle glaucoma or ocular hypertension. Patients with logMAR visual acuity not worse than 0.6 in either eye or any clinically relevant ophthalmic/systemic condition will be excluded.", "labels": ["open_ended"]}
+{"id": 80, "nct": "NCT07625722", "section": "inclusion", "text": "Written informed consent obtained from the parents.", "labels": []}
+{"id": 81, "nct": "NCT00558428", "section": "inclusion", "text": "diagnosis of essential hypertension and blood pressure not adequately controlled before enrolment in the study", "labels": []}
+{"id": 82, "nct": "NCT02857465", "section": "exclusion", "text": "Minor patient, Planned cesarean section, Gestational hypertension and preeclampsia, Gestational diabetes, opioids or ocytocin administration before epidural analgesia preparation, Allergy to dexamethasone, Untreated gastroduodenal ulcer, epidural analgesia contraindications", "labels": ["medicines"]}
+{"id": 83, "nct": "NCT00179244", "section": "inclusion", "text": "Male or female 18 years or older", "labels": []}
+{"id": 84, "nct": "NCT05971667", "section": "exclusion", "text": "ovarian cysts;", "labels": []}
+{"id": 85, "nct": "NCT03570983", "section": "inclusion", "text": "Patients must have received initial therapy for MM; at least 2 cycles with a minimum of partial response as defined by IMWG guidelines.", "labels": []}
+{"id": 86, "nct": "NCT00000233", "section": "inclusion", "text": "Please contact site for information.", "labels": []}
+{"id": 87, "nct": "NCT02576327", "section": "inclusion", "text": "TBIL,AST and ALT < 2.5-fold upper normal range", "labels": []}
+{"id": 88, "nct": "NCT00509262", "section": "exclusion", "text": "Has active liver disease", "labels": []}
+{"id": 89, "nct": "NCT00707473", "section": "exclusion", "text": "Patients with a history of severe hypersensitivity reaction to docetaxel or other drugs formulated with polysorbate 80.", "labels": []}
+{"id": 90, "nct": "NCT00431041", "section": "exclusion", "text": "Chronic severe constipation or history of diagnosed GI obstructive disease", "labels": []}
+{"id": 91, "nct": "NCT00853944", "section": "exclusion", "text": "Known hypersensitivity to sitagliptin", "labels": []}
+{"id": 92, "nct": "NCT06653738", "section": "inclusion", "text": "Age 18 years or older.", "labels": []}
+{"id": 93, "nct": "NCT00307723", "section": "exclusion", "text": "History of abdominal fistula, gastrointestinal perforation, or intra-abdominal abscess within 6 months prior to day 0", "labels": []}
+{"id": 94, "nct": "NCT03262142", "section": "exclusion", "text": "Known drug allergy to 1) Fluoroquinolones and 2) both Piperacillin/tazobactam, Cephalosporins and Carbapenems", "labels": []}
+{"id": 95, "nct": "NCT00917592", "section": "exclusion", "text": "withdrawal of the trial", "labels": []}
+{"id": 96, "nct": "NCT01196104", "section": "inclusion", "text": "Men and women ≥ 18 and ≤ 80 years of age", "labels": []}
+{"id": 97, "nct": "NCT06801990", "section": "exclusion", "text": "History of allergy to any of the injection materials", "labels": []}
+{"id": 98, "nct": "NCT01438814", "section": "exclusion", "text": "Current treatment with systemic steroids at time of informed consent or change in dosage of thyroid hormones within 6 weeks prior to informed consent or any other uncontrolled endocrine disorder except T2DM", "labels": ["medicines"]}
+{"id": 99, "nct": "NCT01237262", "section": "inclusion", "text": "Male and female subjects > 18 years of age, affected by moderate to severe psoriasis", "labels": []}
+{"id": 100, "nct": "NCT01068964", "section": "inclusion", "text": "Diagnosis of open-angle glaucoma or ocular hypertension in one or both eyes", "labels": []}
+{"id": 101, "nct": "NCT02086188", "section": "exclusion", "text": "Evidence of chronic inflammation such as interstitial cystitis, bladder stones, previous pelvic radiation therapy, or previous or current malignant disease of the pelvic organs", "labels": ["cancer"]}
+{"id": 102, "nct": "NCT06181422", "section": "exclusion", "text": "End stage renal disease -", "labels": ["kidney"]}
+{"id": 103, "nct": "NCT06365008", "section": "inclusion", "text": "Patients aged ≥ 18 years", "labels": []}
+{"id": 104, "nct": "NCT01975714", "section": "inclusion", "text": "Ocular hypertension, pseudoexfoliation glaucoma (XFG) or primary open-angle glaucoma (POAG) patients that have been on a preserved prostaglandin monotherapy for at least 6 weeks. At prescreening and screening visit the IOP is less than or equal to 21 mm Hg in both eyes.", "labels": []}
+{"id": 105, "nct": "NCT03437577", "section": "exclusion", "text": "breastfeeding women", "labels": []}
+{"id": 106, "nct": "NCT02722447", "section": "exclusion", "text": "Cirrhosis Child-Pugh score B or C", "labels": []}
+{"id": 107, "nct": "NCT01426100", "section": "exclusion", "text": "in investigator's judgment", "labels": ["open_ended"]}
+{"id": 108, "nct": "NCT00151528", "section": "inclusion", "text": "Must have received pregabalin/placebo under double-blind conditions.", "labels": []}
+{"id": 109, "nct": "NCT00610909", "section": "exclusion", "text": "Patients with a history of lactose intolerance prior to the screening.", "labels": []}
+{"id": 110, "nct": "NCT00365638", "section": "inclusion", "text": "Reliable use of birth control pill for at least 3 months and no plans of pregnancy", "labels": []}
+{"id": 111, "nct": "NCT05860153", "section": "exclusion", "text": "Non-febrile seizures", "labels": []}
+{"id": 112, "nct": "NCT05680870", "section": "inclusion", "text": "Patients who will scheduled to receive modified FOLFOX-4,6,7 (OXA, Leucovorin, and 5-fluorouracil) or mFOLFIRINOX (OXA, irinotecan,leucovorin, and 5-Fluorouracil) for 12 cycles.", "labels": []}
+{"id": 113, "nct": "NCT05763550", "section": "exclusion", "text": "Other conditions unlikely to participate in this trial.", "labels": ["open_ended"]}
+{"id": 114, "nct": "NCT06653439", "section": "inclusion", "text": "They will have clinically significant cardiovascular or cerebrovascular disease.", "labels": []}
+{"id": 115, "nct": "NCT07638787", "section": "exclusion", "text": "Participants with a history of cured basal or squamous cell carcinoma of the skin, melanoma, or carcinoma in situ of the cervix at any time before the study are eligible to participate;", "labels": []}
+{"id": 116, "nct": "NCT03364088", "section": "exclusion", "text": "Glomerular filtration rate < 60ml/min/1.73m2 (by Chronic Kidney DIsease Epidemiology Collaboration formula)", "labels": ["kidney"]}
+{"id": 117, "nct": "NCT07597902", "section": "inclusion", "text": "Long COVID, meeting at least one of the following:", "labels": []}
+{"id": 118, "nct": "NCT07795177", "section": "exclusion", "text": "Concurrent severe endocrine or metabolic disorders, or other severe digestive system diseases.", "labels": []}
+{"id": 119, "nct": "NCT07387003", "section": "inclusion", "text": "According to the diagnostic criteria and classification of diabetes mellitus issued by the World Health Organization (WHO) in 1999, and the supplementary diagnostic criteria recommended by WHO for diagnosis with Hemoglobin A1c (HbA1c) (2011), the time to diagnose T2DM is ≥ 180 days at screening.", "labels": []}
+{"id": 120, "nct": "NCT04133792", "section": "exclusion", "text": "Known intolerance to simvastatin.", "labels": []}
+{"id": 121, "nct": "NCT01029782", "section": "exclusion", "text": "concomitant documented bacteremia", "labels": []}
+{"id": 122, "nct": "NCT00030914", "section": "inclusion", "text": "More than 4 weeks since prior antineoplastic chemotherapy", "labels": []}
+{"id": 123, "nct": "NCT06788522", "section": "exclusion", "text": "myocardial infarction within the past 6 months", "labels": ["heart"]}
+{"id": 124, "nct": "NCT02964416", "section": "exclusion", "text": "Patients using monoamine oxidase inhibitors.", "labels": ["medicines"]}
+{"id": 125, "nct": "NCT04781673", "section": "exclusion", "text": "Heart block (except with patients with a functioning artificial pacemaker)", "labels": ["heart"]}
+{"id": 126, "nct": "NCT07299383", "section": "inclusion", "text": "Patients who are over 18 years of age, not pregnant, have a Glasgow Coma Scale score of 15, are oriented and cooperative, and have a hemorrhagic shock stage of at most 1 or are not in hemorrhagic shock.", "labels": []}
+{"id": 127, "nct": "NCT00926965", "section": "exclusion", "text": "mental retardation,", "labels": ["cognition"]}
+{"id": 128, "nct": "NCT06323174", "section": "inclusion", "text": "Age 18 years or above at the time of signing the informed consent", "labels": []}
+{"id": 129, "nct": "NCT00954603", "section": "inclusion", "text": "Delirious state (delirium) of the patients was confirmed by using name-assess confusion assessment method (CAM) and assessment of severity with delirium rating scale-revised-98 (DRS-R-98)", "labels": []}
+{"id": 130, "nct": "NCT00057759", "section": "inclusion", "text": "Not specified", "labels": []}
+{"id": 131, "nct": "NCT07598734", "section": "exclusion", "text": "History of major sleep disorder (e.g., obstructive sleep apnea (OSA), restless leg syndrome, narcolepsy)", "labels": []}
+{"id": 132, "nct": "NCT00001877", "section": "exclusion", "text": "Patients who are pregnant or lactating.", "labels": []}
+{"id": 133, "nct": "NCT00240019", "section": "inclusion", "text": "proteinuria greater than 1 gram/day serum creatinine < 2.6 for men, < 2.0 for women", "labels": ["kidney"]}
+{"id": 134, "nct": "NCT00574249", "section": "exclusion", "text": "Subject has a calcium metabolism disorder", "labels": []}
+{"id": 135, "nct": "NCT06657079", "section": "exclusion", "text": "Receipt of inhaled muscarinic antagonist or corticosteroids in prior 7 days", "labels": ["medicines"]}
+{"id": 136, "nct": "NCT07907250", "section": "exclusion", "text": "Uncontrolled diabetes or severe peripheral vascular disease affecting wound healing.", "labels": []}
+{"id": 137, "nct": "NCT02963493", "section": "exclusion", "text": "Known active infection requiring parenteral or oral anti-infective treatment within defined period", "labels": []}
+{"id": 138, "nct": "NCT01895075", "section": "inclusion", "text": "Requiring FiO2 ≥ 25% on CPAP including biphasic CPAP or high flow nasal canula", "labels": []}
+{"id": 139, "nct": "NCT06705595", "section": "inclusion", "text": "Aged over 18 years", "labels": []}
+{"id": 140, "nct": "NCT01593280", "section": "exclusion", "text": "Patients with chronic or recent (within 1 week prior to procedure) opioid use.", "labels": ["medicines"]}
+{"id": 141, "nct": "NCT01250457", "section": "exclusion", "text": "Intraocular Pressure less than 10 mm Hg", "labels": []}
+{"id": 142, "nct": "NCT00238914", "section": "inclusion", "text": "Adult, aged 18-60.", "labels": []}
+{"id": 143, "nct": "NCT06778967", "section": "inclusion", "text": "HbA1c ≥ 7.5% and ≤ 11% at screening (central laboratory).", "labels": []}
+{"id": 144, "nct": "NCT07880223", "section": "inclusion", "text": "ASA physical status classification I-III", "labels": ["function"]}
+{"id": 145, "nct": "NCT07494565", "section": "exclusion", "text": "Previous anti-DLBCL therapy, including chemotherapy, targeted therapy, immunotherapy, definitive radiotherapy with curative intent (except palliative non-curative radiotherapy), or surgical treatment (except biopsy).", "labels": []}
+{"id": 146, "nct": "NCT03061812", "section": "exclusion", "text": "Participant has received more than one prior systemic therapy regimen for SCLC.", "labels": []}
+{"id": 147, "nct": "NCT01676987", "section": "exclusion", "text": "Atrial fibrillation, Flutter, severe and complex tachyarrhythmias atrioventricular block 1,2 and 3", "labels": ["heart"]}
+{"id": 148, "nct": "NCT06139952", "section": "inclusion", "text": "Must have at least two consecutive serum creatinine measurements (Before and after Contrast exposure)", "labels": []}
+{"id": 149, "nct": "NCT03104400", "section": "inclusion", "text": "Participant has active disease at Baseline defined as >= 3 tender joints (based on 68 joint counts) and >= 3 swollen joints (based on 66 joint counts) at Screening and Baseline Visits.", "labels": []}
+{"id": 150, "nct": "NCT02252042", "section": "inclusion", "text": "Tumor tissue available for PD-L1 biomarker analysis", "labels": []}
+{"id": 151, "nct": "NCT00511953", "section": "inclusion", "text": "Patients using hormone replacement therapy (HRT) must be willing to discontinue treatment.", "labels": ["medicines"]}
+{"id": 152, "nct": "NCT00150137", "section": "exclusion", "text": "Substernal or large (> 100ml) goiter", "labels": []}
+{"id": 153, "nct": "NCT02594241", "section": "exclusion", "text": "Actively treated ulcer disease up to one month preoperatively", "labels": []}
+{"id": 154, "nct": "NCT03051022", "section": "exclusion", "text": "Subjects with failed epidural anesthesia.", "labels": []}
+{"id": 155, "nct": "NCT00390546", "section": "exclusion", "text": "Long QT syndrome;", "labels": ["heart"]}
+{"id": 156, "nct": "NCT00150722", "section": "exclusion", "text": "Diabetes (or if Fasting blood sugar > 7.0 then hemoglobin A1c [HbA1C] > 6.1 is exclusionary)", "labels": []}
+{"id": 157, "nct": "NCT01375075", "section": "exclusion", "text": "Have a serum creatinine ≥2 mg/dL, or nephrotic syndrome, end stage renal disease and use renal replacement therapy such as hemodialysis or peritoneal dialysis", "labels": ["kidney"]}
+{"id": 158, "nct": "NCT01878318", "section": "exclusion", "text": "American College of Rheumatology (ACR) functional class IV", "labels": ["function"]}
+{"id": 159, "nct": "NCT02164318", "section": "exclusion", "text": "Patients with a diastolic blood pressure below 65 or a systolic blood pressure below 90.", "labels": []}
+{"id": 160, "nct": "NCT06080802", "section": "exclusion", "text": "Patients with heart failure with reduced ejection fraction (< 40%) Age less than 40 and more than 74 GFR < 30 mL/min A1c > 9 Known allergy to metformin End- stage liver disease Cancer Pregnancy or lactation", "labels": ["kidney", "heart", "cancer"]}
+{"id": 161, "nct": "NCT00002068", "section": "exclusion", "text": "Comatose.", "labels": []}
+{"id": 162, "nct": "NCT00351910", "section": "inclusion", "text": "A documented diagnosis of major depressive disorder", "labels": []}
+{"id": 163, "nct": "NCT00695188", "section": "inclusion", "text": "Informed consent", "labels": []}
+{"id": 164, "nct": "NCT07123740", "section": "exclusion", "text": "BMI below 18 or above 30 kg/m2", "labels": []}
+{"id": 165, "nct": "NCT00553488", "section": "exclusion", "text": "Evidence of gastroparesis or impaired renal function or lipodystrophy", "labels": ["kidney"]}
+{"id": 166, "nct": "NCT07328230", "section": "exclusion", "text": "Patients with other serious organic diseases cannot tolerate SAAE treatment;", "labels": ["open_ended"]}
+{"id": 167, "nct": "NCT01352182", "section": "exclusion", "text": "Have total body weight below 30 kg or above 90 kg", "labels": []}
+{"id": 168, "nct": "NCT00037102", "section": "inclusion", "text": "To be eligible for treatment with methotrexate, subjects must have evidence for MS disease activity on their baseline screening MRI.", "labels": []}
+{"id": 169, "nct": "NCT07213765", "section": "inclusion", "text": "Must use a medically accepted contraceptive method (e.g., intrauterine device, hormonal contraception, or condom) during the study period and for 3 months following the last dose of investigational treatment.", "labels": []}
+{"id": 170, "nct": "NCT00654628", "section": "exclusion", "text": "Women Who Are Pregnant Or Lactating", "labels": []}
+{"id": 171, "nct": "NCT04466540", "section": "inclusion", "text": "> 65 years;", "labels": []}
+{"id": 172, "nct": "NCT00460239", "section": "exclusion", "text": "anemia defined as a hematocrit less than 30%", "labels": []}
+{"id": 173, "nct": "NCT00190567", "section": "exclusion", "text": "Use of MAOI", "labels": ["medicines"]}
+{"id": 174, "nct": "NCT04308031", "section": "inclusion", "text": "After maximal tolerance dose beta-blocker(Bisoprolol 20mg/day，Carvedilol 50mg/day) or intolerant to beta-blocker the resting heart rate from ECG is still faster than 100 or resting heart rate from ECG is greater than 80 but still with symptoms of short of breath and palpitation.", "labels": []}
+{"id": 175, "nct": "NCT00368550", "section": "exclusion", "text": "Current major depression or psychosis (or other severe psychiatric disability e.g., suicidality, current mania)", "labels": []}
+{"id": 176, "nct": "NCT00043875", "section": "inclusion", "text": "Have normal lab results", "labels": []}
+{"id": 177, "nct": "NCT00559962", "section": "exclusion", "text": "Prior exposure to AEGR-733 in past 12 months", "labels": []}
+{"id": 178, "nct": "NCT01062906", "section": "exclusion", "text": "Adams-Stoke syndrome,", "labels": ["heart"]}
+{"id": 179, "nct": "NCT01541371", "section": "inclusion", "text": "Participant willing to and who could complete questionnaire by himself", "labels": []}
+{"id": 180, "nct": "NCT05939245", "section": "inclusion", "text": "Sepsis patients with a cumulative balance of >1500 mL/day and urine output <0.8 cc/kg/hour.", "labels": []}
+{"id": 181, "nct": "NCT03777930", "section": "exclusion", "text": "Active upper digestive tract ulcers, obvious vomiting, chronic diarrhea, intestinal obstruction, malabsorption, etc; other patients have been known to affect drug absorption, distribution, metabolism or clearance", "labels": []}
+{"id": 182, "nct": "NCT00135421", "section": "inclusion", "text": "Patients whose current depressive episode is at least three months in duration at the Baseline Visit.", "labels": []}
+{"id": 183, "nct": "NCT03456752", "section": "exclusion", "text": "Known adverse reaction to dexamethasone", "labels": []}
+{"id": 184, "nct": "NCT04282941", "section": "exclusion", "text": "Contraindication for the administration of IB: oligoanuria (diuresis <1cc / kg / h), bleeding severe recent intraventricular (HIV grade III or extensive periventricular hemorrhagic infarction), serum creatinine> 1.5 mg / dl or clinical suspicion of intestinal ischemia.", "labels": ["kidney"]}
+{"id": 185, "nct": "NCT00433069", "section": "exclusion", "text": "clinically significant retinal abnormalities", "labels": []}
+{"id": 186, "nct": "NCT01524133", "section": "exclusion", "text": "Serious cognitive impairment (as evidenced by cognitive impairment felt likely to interfere with the ability to participate meaningfully in the study)", "labels": ["cognition"]}
+{"id": 187, "nct": "NCT02149537", "section": "inclusion", "text": "Alanine transaminase less than two times the upper limit of normal", "labels": []}
+{"id": 188, "nct": "NCT00089661", "section": "inclusion", "text": "Lumbar spine, total hip or femoral neck BMD equivalent to a t-score classification of -1.0 to -2.5", "labels": []}
+{"id": 189, "nct": "NCT05316935", "section": "inclusion", "text": "BMI<30kg/m2", "labels": []}
+{"id": 190, "nct": "NCT00083109", "section": "inclusion", "text": "No concurrent filgrastim (G-CSF)", "labels": ["medicines"]}
+{"id": 191, "nct": "NCT00268398", "section": "inclusion", "text": "Alkaline phosphatase ≤ 5 times upper limit of normal (ULN)", "labels": []}
+{"id": 192, "nct": "NCT04159649", "section": "exclusion", "text": "ICSI cycles with fresh or frozen TESE samples.", "labels": []}
+{"id": 193, "nct": "NCT01762657", "section": "inclusion", "text": "They are able and willing to participate in the study, as evidenced by providing written informed consent", "labels": []}
+{"id": 194, "nct": "NCT06231459", "section": "exclusion", "text": "We excluded patients with infections, neoplasia or under oncological therapy.", "labels": ["cancer"]}
+{"id": 195, "nct": "NCT00448825", "section": "inclusion", "text": "Must meet at least three of the seven DSM IV diagnostic criteria for alcohol and cocaine dependence.", "labels": []}
+{"id": 196, "nct": "NCT00666848", "section": "inclusion", "text": "Postmenopausal for at least 1 year, or", "labels": []}
+{"id": 197, "nct": "NCT04182997", "section": "exclusion", "text": "Diagnosis of or symptoms concerning for cauda equina syndrome", "labels": []}
+{"id": 198, "nct": "NCT02125357", "section": "inclusion", "text": "Able to swallow study drug and comply with study requirements including provision of peripheral blood samples at specified time points for correlative studies", "labels": []}
+{"id": 199, "nct": "NCT02174913", "section": "exclusion", "text": "unstable hemodynamics", "labels": []}
+{"id": 200, "nct": "NCT07739641", "section": "exclusion", "text": "Psychiatric disease.", "labels": []}
+{"id": 201, "nct": "NCT00436540", "section": "inclusion", "text": "Subjects must have a clinical diagnosis of moderate to severe plaque psoriasis, defined as 3%-20% of the body surface area involved", "labels": []}
+{"id": 202, "nct": "NCT00491725", "section": "exclusion", "text": "Uncontrolled hypertension", "labels": []}
+{"id": 203, "nct": "NCT01169779", "section": "exclusion", "text": "At the time of screening age < legal age of majority", "labels": []}
+{"id": 204, "nct": "NCT00115830", "section": "inclusion", "text": "LDL-cholesterol >100mg/dL (indication to treat with statin)", "labels": []}
+{"id": 205, "nct": "NCT00864682", "section": "exclusion", "text": "taking opioids, benzodiazepines, or nonsteroidal antiinflammatory drugs (NSAIDs)", "labels": ["medicines"]}
+{"id": 206, "nct": "NCT00815854", "section": "inclusion", "text": "Vitamin B12 levels within normal laboratory levels", "labels": []}
+{"id": 207, "nct": "NCT04539496", "section": "inclusion", "text": "Have recovered from the acute effects of therapy (until the toxicity resolves to either baseline or Grade 1) except for residual alopecia;", "labels": []}
+{"id": 208, "nct": "NCT07800468", "section": "inclusion", "text": "Diagnosis of painful diabetic peripheral neuropathy (PDPN) with a DN4 score > or = 4/10", "labels": []}
+{"id": 209, "nct": "NCT07145229", "section": "exclusion", "text": "Use of gout flare prophylaxis (e.g., colchicine, NSAIDs, prednisone/methylprednisolone) at the time of randomization based on conversation with subject and self-reported.", "labels": ["medicines"]}
+{"id": 210, "nct": "NCT00662155", "section": "exclusion", "text": "Inadequate language comprehension Informally, assessed by the Clinical Research Coordinator during Intake Interview To assure the quality of self report data as all the measures are in English.", "labels": []}
+{"id": 211, "nct": "NCT05836584", "section": "inclusion", "text": "Patients must not be receiving systemic steroid therapy equivalent to > 10 mg prednisone per day or any other form of immunosuppressive therapy within 7 days prior to randomization. Topical corticosteroid or occasional inhaled corticosteroids are allowed", "labels": ["medicines"]}
+{"id": 212, "nct": "NCT06649136", "section": "inclusion", "text": "Men and women, ≥ 18 years of age, capable of understanding and signing an informed consent (including sufficient literacy and proficiency in the local language) and following the study procedures", "labels": []}
+{"id": 213, "nct": "NCT05748145", "section": "exclusion", "text": "Women who are pregnant or breast feeding", "labels": []}
+{"id": 214, "nct": "NCT07248202", "section": "exclusion", "text": "severe systemic non-cardiac disease and", "labels": ["open_ended"]}
+{"id": 215, "nct": "NCT02026219", "section": "exclusion", "text": "Cardiogenic shock or symptomatic hypotension or sitting SBP < 95 mmHg", "labels": ["heart"]}
+{"id": 216, "nct": "NCT00865137", "section": "inclusion", "text": "The total daily dose of each immunosuppressive medication, including FK506E (MR4), or any other concomitant medication has remained unchanged for at least seven days prior to enrolment", "labels": []}
+{"id": 217, "nct": "NCT03276325", "section": "exclusion", "text": "Communication barriers.", "labels": []}
+{"id": 218, "nct": "NCT04629248", "section": "exclusion", "text": "Known active infection of any kind or recent major episode of infection", "labels": []}
+{"id": 219, "nct": "NCT02525016", "section": "exclusion", "text": "Contraindication to lidocaine use (allergy, atrioventricular block, seizure, porphyria)", "labels": ["heart"]}
+{"id": 220, "nct": "NCT01229449", "section": "inclusion", "text": "Experiencing moderate to severe pain after extraction of impacted third molars", "labels": []}
+{"id": 221, "nct": "NCT01079364", "section": "exclusion", "text": "Patients treated with an insulin other than insulin glargine", "labels": ["medicines"]}
+{"id": 222, "nct": "NCT01076283", "section": "exclusion", "text": "clinically significant medical abnormalities (i.e., unstable hypertension, ECG, bilirubin > 150% of the upper normal limit, ALT or AST elevations >300% the upper normal limit, creatinine clearance ≤ 60 dl/min).", "labels": ["kidney", "open_ended"]}
+{"id": 223, "nct": "NCT01769898", "section": "inclusion", "text": "Patients between 18-70 years old with non-cystic fibrosis(CF) bronchiectasis, free from acute exacerbations for at least 3 months.Stable phase of the disease.", "labels": []}
+{"id": 224, "nct": "NCT01931475", "section": "exclusion", "text": "Have a history of substance abuse or dependence within the past year, excluding nicotine and caffeine", "labels": []}
+{"id": 225, "nct": "NCT00419952", "section": "inclusion", "text": "Male or Female, African American (self-reported), ≥12 years of age", "labels": []}
+{"id": 226, "nct": "NCT01349413", "section": "exclusion", "text": "pylori infection", "labels": []}
+{"id": 227, "nct": "NCT01157234", "section": "inclusion", "text": "Men or women at least 18 years of age who are recipients of - a solitary kidney or combined kidney-pancreas transplant within the last twenty four months", "labels": []}
+{"id": 228, "nct": "NCT06843538", "section": "exclusion", "text": "Baseline hypotension", "labels": []}
+{"id": 229, "nct": "NCT07198633", "section": "exclusion", "text": "Treatment with other investigational drugs or major surgery within 4 weeks prior to the first administration of the investigational medicinal product.", "labels": []}
+{"id": 230, "nct": "NCT03532802", "section": "exclusion", "text": "Known allergy to trial medicine", "labels": []}
+{"id": 231, "nct": "NCT00455286", "section": "exclusion", "text": "Previously treated with chemotherapy, radiotherapy or other investigational agents. Patients with corticosteroid use are considered eligible.", "labels": []}
+{"id": 232, "nct": "NCT01665235", "section": "exclusion", "text": "patients with extracranial artery stenosis or patients previously done neck or intracranial artery balloon dilation , stent forming surgery or carotid endarterectomy", "labels": ["heart"]}
+{"id": 233, "nct": "NCT00999908", "section": "exclusion", "text": "Patients with a history of hypersensitivity to any of the study drugs or to drugs from similar drug classes.", "labels": []}
+{"id": 234, "nct": "NCT00950651", "section": "exclusion", "text": "Major illness that required hospitalisation during the 3 months before commencement of the screening period.", "labels": ["open_ended"]}
+{"id": 235, "nct": "NCT02640534", "section": "exclusion", "text": "QTc interval > 480 ms,", "labels": ["heart"]}
+{"id": 236, "nct": "NCT07971496", "section": "exclusion", "text": "Other contraindications of methotrexate: immunodeficiency disorders, gastritis, excessive alcohol intake, severe lung disease, active tuberculosis, recent live vaccination (within 4 weeks before 1st dose & 6 months after stoppage), history or active hepatitis B & C and concomitant use of trimethoprim sulphamethoxazole.", "labels": ["medicines"]}
+{"id": 237, "nct": "NCT00621855", "section": "exclusion", "text": "Severe/disabling stroke within last 6 months", "labels": ["heart"]}
+{"id": 238, "nct": "NCT02084355", "section": "inclusion", "text": "patients without uncontrolled adverse effects associated with currently applied opioid", "labels": []}
+{"id": 239, "nct": "NCT04170959", "section": "exclusion", "text": "Current use of metformin, insulin or other oral antidiabetic drugs (thiazolidinediones, sulfonylureas, mitiglinides, alpha-glucosidase inhibitors, incretin mimetics, dipeptidyl peptidase-4 inhibitors, amylin analogues, sodium-glucose-cotransporter-2 (SGLT-2)-inhibitors) for any reason.", "labels": ["medicines"]}
+{"id": 240, "nct": "NCT01474538", "section": "inclusion", "text": "Have a screening A1C less than or equal to 9.0% (no lower limit for A1C)", "labels": []}
+{"id": 241, "nct": "NCT05501080", "section": "inclusion", "text": "Age 18-60 years old, regardless of gender;", "labels": []}
+{"id": 242, "nct": "NCT00540982", "section": "inclusion", "text": "Not pregnant or nursing", "labels": []}
+{"id": 243, "nct": "NCT03451695", "section": "inclusion", "text": "Woman in American Society of Anesthesiologists (ASA) physical status classification II with full-term singleton pregnancy undergoing planned CS under spinal anesthesia.", "labels": []}
+{"id": 244, "nct": "NCT03403634", "section": "inclusion", "text": "Hemoglobin >= 9 g/dL", "labels": []}
+{"id": 245, "nct": "NCT04427098", "section": "exclusion", "text": "Body weight <45 or > 150 kg", "labels": []}
+{"id": 246, "nct": "NCT05071118", "section": "exclusion", "text": "patients had a history of psychiatric conditions.", "labels": []}
+{"id": 247, "nct": "NCT01650428", "section": "inclusion", "text": "Total bilirubin ≤1.5 x ULN", "labels": []}
+{"id": 248, "nct": "NCT04061824", "section": "exclusion", "text": "Systolic blood pressure is 180mmHg or higher, or diastolic blood pressure is 100mmHg or higher", "labels": []}
+{"id": 249, "nct": "NCT02954692", "section": "inclusion", "text": "Treated with ≥1 oral antidiabetics (±glucagon like peptid-1 (GLP-1) analogue) without insulin, for at least 6 months and HbA1c level between 8-11% (insulin-naïve).", "labels": []}
+{"id": 250, "nct": "NCT02471820", "section": "inclusion", "text": "Subjects able to tolerate aspirin, low molecular weight heparin or coumarinic agents as prophylactic anticoagulation", "labels": []}
+{"id": 251, "nct": "NCT02172469", "section": "inclusion", "text": "Predicted normal values were based on the guidelines for standardised lung function testing in the Philippines.", "labels": []}
+{"id": 252, "nct": "NCT07554885", "section": "exclusion", "text": "Pregnancy or breastfeeding.", "labels": []}
+{"id": 253, "nct": "NCT00933465", "section": "exclusion", "text": "Psychiatric and physiological inability to comply with study protocol.", "labels": []}
+{"id": 254, "nct": "NCT01217957", "section": "inclusion", "text": "Nonsecretory multiple myeloma based upon standard M-component criteria (i.e., measurable serum/urine M-component) is not allowed unless the baseline serum free light chain level (Freelite™) is evaluated Patients must meet clinical laboratory criteria as specified in study protocol", "labels": []}
+{"id": 255, "nct": "NCT06383572", "section": "exclusion", "text": "Active cerebral or meningeal involvement by the malignancy", "labels": []}
+{"id": 256, "nct": "NCT00488969", "section": "inclusion", "text": "Willingness to stop current opioid medications, if any", "labels": ["medicines"]}
+{"id": 257, "nct": "NCT07775846", "section": "inclusion", "text": "Estimated glomerular filtration rate (eGFR) based on the CKD-EPI formula ≥ 30 mL/min/1.73m2.", "labels": ["kidney"]}
+{"id": 258, "nct": "NCT03890003", "section": "exclusion", "text": "Have known allergies or history of hypersensitivity to insulin lispro", "labels": []}
+{"id": 259, "nct": "NCT05913427", "section": "inclusion", "text": "Be able to comply with the protocol procedures and provide written informed consent.", "labels": []}
+{"id": 260, "nct": "NCT07776197", "section": "exclusion", "text": "Subjects with removal or fixed dental prosthesis and undergoing orthodontic treatment.", "labels": []}
+{"id": 261, "nct": "NCT04256798", "section": "exclusion", "text": "Patients with a documented or suspected allergy to chlorhexidine", "labels": []}
+{"id": 262, "nct": "NCT05800847", "section": "exclusion", "text": "currently taking prescribed sleep-aid medications", "labels": ["medicines"]}
+{"id": 263, "nct": "NCT01696058", "section": "exclusion", "text": "Patients who have undergone thoracotomy with pulmonary resection (patients with a history of thoracotomy for other reasons should be evaluated as per exclusion criterion No. 1).", "labels": []}
+{"id": 264, "nct": "NCT01506882", "section": "exclusion", "text": "Subject has a history or presence of known Pseudo-Seizures", "labels": []}
+{"id": 265, "nct": "NCT07296458", "section": "exclusion", "text": "Individuals who are allergic to fenofibrate or ursodeoxycholic acid;", "labels": []}
+{"id": 266, "nct": "NCT02483299", "section": "exclusion", "text": "the use of medications known or suspected to affect reproductive or metabolic functions", "labels": ["medicines"]}
+{"id": 267, "nct": "NCT00102765", "section": "exclusion", "text": "Current respiratory tract infection.", "labels": []}
+{"id": 268, "nct": "NCT02480114", "section": "exclusion", "text": "Currently on gabapentin", "labels": ["medicines"]}
+{"id": 269, "nct": "NCT00654953", "section": "exclusion", "text": "history of schizophrenia, or bipolar type I disorder", "labels": []}
+{"id": 270, "nct": "NCT06237153", "section": "inclusion", "text": "Willing to abstain from use of the following protocol-restricted medications during the study to be kept in a log if non compliant.", "labels": ["medicines"]}
+{"id": 271, "nct": "NCT00414453", "section": "exclusion", "text": "Open skin lesions in the area where the lidocaine patch is to be applied.", "labels": []}
+{"id": 272, "nct": "NCT02696369", "section": "exclusion", "text": "Any conditions that the investigator considers not to appropriate for this study", "labels": ["open_ended"]}
+{"id": 273, "nct": "NCT03638401", "section": "exclusion", "text": "Body mass index of <18 or >40", "labels": []}
+{"id": 274, "nct": "NCT01388387", "section": "inclusion", "text": "with hepatic transplant,", "labels": []}
+{"id": 275, "nct": "NCT05211154", "section": "exclusion", "text": "Subject has known sensitivity to any of the products or components to be administered during dosing.", "labels": []}
+{"id": 276, "nct": "NCT07806565", "section": "exclusion", "text": "Known objection by the patient to participate in the trial", "labels": []}
+{"id": 277, "nct": "NCT06568445", "section": "exclusion", "text": "Excessive use of short-acting beta-agonists (SABA), defined as more than 8 inhalations per day, during the screening period and the run-in period.", "labels": ["medicines"]}
+{"id": 278, "nct": "NCT07811986", "section": "inclusion", "text": "Willing and able to comply with study procedures and follow-up.", "labels": []}
+{"id": 279, "nct": "NCT00789620", "section": "exclusion", "text": "Liver insufficiency", "labels": []}
+{"id": 280, "nct": "NCT07213674", "section": "inclusion", "text": "Adequate organ function.", "labels": []}
+{"id": 281, "nct": "NCT02918097", "section": "exclusion", "text": "criteria for psychiatric hospitalization. -", "labels": []}
+{"id": 282, "nct": "NCT05807932", "section": "exclusion", "text": "Impaired renal function (GFR < 45 ml/min)", "labels": ["kidney"]}
+{"id": 283, "nct": "NCT03451591", "section": "exclusion", "text": "Diagnosis of hypotension, defined as sitting systolic blood pressure less than 100mmHg", "labels": []}
+{"id": 284, "nct": "NCT03716050", "section": "inclusion", "text": "Patients must be between the ages of 18 and 99 years.", "labels": []}
+{"id": 285, "nct": "NCT05825378", "section": "inclusion", "text": "Patients scheduled for elective thoracoscopic surgery Age > 18 years old ASA ⅰ-ⅲ Informed consent was signed", "labels": ["function"]}
+{"id": 286, "nct": "NCT01107951", "section": "exclusion", "text": "Expected survival of < 2 years", "labels": ["function"]}
+{"id": 287, "nct": "NCT00206323", "section": "exclusion", "text": "Subjects who have Liver function levels greater than 2 times the upper limit of the normal range at Visit 1.", "labels": []}
+{"id": 288, "nct": "NCT06515730", "section": "exclusion", "text": "Known allergy, intolerance or hypersensitivity to either of the study interventions", "labels": []}
+{"id": 289, "nct": "NCT00836693", "section": "inclusion", "text": "Have a history of erectile dysfunction (ED)(defined as the consistent inability to achieve and/or maintain an erection sufficient to permit satisfactory sexual intercourse) of at least 3 months duration.", "labels": []}
+{"id": 290, "nct": "NCT04938388", "section": "exclusion", "text": "Personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2.", "labels": ["cancer"]}
+{"id": 291, "nct": "NCT01051011", "section": "inclusion", "text": "type 2 diabetes mellitus, treated with stable dose of metformin and sulfonylurea for >/= 12 weeks prior to screening", "labels": []}
+{"id": 292, "nct": "NCT06223685", "section": "inclusion", "text": "positive hydrogen OR methane breath test", "labels": []}
+{"id": 293, "nct": "NCT00805285", "section": "exclusion", "text": "HIV/AIDS with CD4 < 200 or AIDs-defining illnesses/infections", "labels": []}
+{"id": 294, "nct": "NCT01124695", "section": "exclusion", "text": "Leptomeningeal disease", "labels": []}
+{"id": 295, "nct": "NCT05838703", "section": "inclusion", "text": "Outpatients of either gender, age > 40.", "labels": []}
+{"id": 296, "nct": "NCT01936350", "section": "inclusion", "text": "Patients with heart failure in stable clinical condition compatible with New York Heart Association functional class I to III. Eligibility criteria is consent to participate in the study after receiving detailed information about procedures, possible clinical benefits, and risks.", "labels": []}
+{"id": 297, "nct": "NCT00673894", "section": "exclusion", "text": "Malabsorption, renal or liver disease, treatment with steroids", "labels": ["kidney", "medicines"]}
+{"id": 298, "nct": "NCT01510093", "section": "exclusion", "text": "Impaired liver function with liver parameters more than 2 times above the upper normal limit according to the local laboratory", "labels": []}
+{"id": 299, "nct": "NCT03342456", "section": "inclusion", "text": "Has evidence(s) of Hp infection. (13C-UBT/14C-UBT/Pathological test)", "labels": []}
+{"id": 300, "nct": "NCT00292747", "section": "inclusion", "text": "History of at least 6 months of dysmenorrhea, with presence of moderate to severe pain in each of the last 3 cycles", "labels": []}
+{"id": 301, "nct": "NCT02509052", "section": "inclusion", "text": "Negative serum or urine beta-human chorionic gonadotropin (B-HCG) test (female patient of childbearing potential* only), to be performed locally within the screening period", "labels": []}
+{"id": 302, "nct": "NCT03043495", "section": "exclusion", "text": "Infection or injury or a lesion at the block site.", "labels": []}
+{"id": 303, "nct": "NCT01323101", "section": "exclusion", "text": "Known hypersensitivity to doxycycline", "labels": []}
+{"id": 304, "nct": "NCT03675893", "section": "inclusion", "text": "Participants must have normal organ and bone marrow function as defined below:", "labels": []}
+{"id": 305, "nct": "NCT01225549", "section": "exclusion", "text": "Worsening of asthma or respiratory infection within 6 weeks from visit 1", "labels": []}
+{"id": 306, "nct": "NCT01084486", "section": "inclusion", "text": "In a single-center study, 63 patients (32 males and 31 females) diagnosed with nonalcoholic fatty liver disease were recruited from the outpatient clinic and evaluated for the study.", "labels": []}
+{"id": 307, "nct": "NCT05538897", "section": "exclusion", "text": "No active infection requiring parenteral antibiotics", "labels": []}
+{"id": 308, "nct": "NCT02040662", "section": "inclusion", "text": "ability to comprehend principles of VAS pain examination method and to communicate in accordance with them.", "labels": []}
+{"id": 309, "nct": "NCT00734630", "section": "inclusion", "text": "Have a history of hypertension", "labels": []}
+{"id": 310, "nct": "NCT03853044", "section": "exclusion", "text": "Other uncontrollable medical condition that may that may interfere the participation of the study", "labels": ["open_ended"]}
+{"id": 311, "nct": "NCT04489589", "section": "exclusion", "text": "Expected death or withdrawal of life-sustaining therapies", "labels": ["function"]}
+{"id": 312, "nct": "NCT04738123", "section": "exclusion", "text": "History of irritable bowel syndrome (with or without constipation) or serious constipation requiring treatment within the last 6 months.", "labels": []}
+{"id": 313, "nct": "NCT01688947", "section": "inclusion", "text": "Subjects with chronic pain due to PHN as their primary pain condition and some degree of pain every day from this condition.", "labels": []}
+{"id": 314, "nct": "NCT05169866", "section": "inclusion", "text": "Obtained the informed consent from the patients or their family members.", "labels": []}
+{"id": 315, "nct": "NCT00139165", "section": "exclusion", "text": "Treatment of Collagenous colitis within the last 3 months", "labels": []}
+{"id": 316, "nct": "NCT02964585", "section": "exclusion", "text": "Women in reproductive age group will be included in the study but encouraged to use contraceptive method to avoid pregnancy within 16 weeks of study duration.", "labels": []}
+{"id": 317, "nct": "NCT01712789", "section": "exclusion", "text": "Previous therapy with Pomalidomide, hypersensitivity to thalidomide and lenalidomide or dexamethasone.", "labels": []}
+{"id": 318, "nct": "NCT07436182", "section": "inclusion", "text": "Hepatic impairment defined as ALT or AST > 2.5 times the upper limit of normal at screening. Hepatic dysfunction independently elevates plasma lactate by impairing lactate clearance and pyruvate metabolism, confounding the primary endpoint.", "labels": []}
+{"id": 319, "nct": "NCT02252536", "section": "inclusion", "text": "Be seeking treatment for problems with alcohol.", "labels": []}
+{"id": 320, "nct": "NCT03639545", "section": "exclusion", "text": "frequent urinary tract infections", "labels": []}
+{"id": 321, "nct": "NCT00301821", "section": "inclusion", "text": "Ejection fraction ≥ 45% by MUGA or echocardiogram (required if patients has a history of heart disease or is ≥ 50 years old)", "labels": ["heart"]}
+{"id": 322, "nct": "NCT00646880", "section": "inclusion", "text": "Symptoms of urinary urgency", "labels": []}
+{"id": 323, "nct": "NCT01608360", "section": "exclusion", "text": "allergy to local anesthetics", "labels": []}
+{"id": 324, "nct": "NCT00852202", "section": "exclusion", "text": "Score greater than 12 on the Young Mania Rating Scale", "labels": []}
+{"id": 325, "nct": "NCT05784311", "section": "exclusion", "text": "A reduced renal function, defined as an eGFR of <60 ml/min/1.73m2 measured on the closest timepoint prior to pancreatoduodenectomy", "labels": ["kidney"]}
+{"id": 326, "nct": "NCT05805605", "section": "inclusion", "text": "Liver: Transaminases ≤ 5 x upper limit of normal (ULN) and total bilirubin ≤ 2.5 mg/dL except for patients with Gilbert's syndrome or hemolysis.", "labels": []}
+{"id": 327, "nct": "NCT00190606", "section": "exclusion", "text": "Use of MAOI or other excluded medications", "labels": ["medicines"]}
+{"id": 328, "nct": "NCT00889343", "section": "inclusion", "text": "Life expectancy of at least 12 weeks.", "labels": ["function"]}
+{"id": 329, "nct": "NCT03774810", "section": "inclusion", "text": "Age 40-85", "labels": []}
+{"id": 330, "nct": "NCT07029906", "section": "exclusion", "text": "Symptomatic hypotension (systolic BP <85mmHg)", "labels": []}
+{"id": 331, "nct": "NCT01299181", "section": "exclusion", "text": "known allergy to statins", "labels": []}
+{"id": 332, "nct": "NCT00338481", "section": "exclusion", "text": "Depressed consciousness", "labels": []}
+{"id": 333, "nct": "NCT02239731", "section": "inclusion", "text": "Able to understand and provide signed informed consent.", "labels": []}
+{"id": 334, "nct": "NCT04519645", "section": "inclusion", "text": "Participant weighs at least 2.3 kg at the time of enrollment Informed consent", "labels": []}
+{"id": 335, "nct": "NCT02757196", "section": "inclusion", "text": "Fertile patients must use effective contraception during treatment and observational period", "labels": []}
+{"id": 336, "nct": "NCT01270074", "section": "exclusion", "text": "Macrolide hypersensitivity", "labels": []}
+{"id": 337, "nct": "NCT06923787", "section": "exclusion", "text": "chronic corticosteroid therapy.", "labels": ["medicines"]}
+{"id": 338, "nct": "NCT00761514", "section": "exclusion", "text": "Subject has a history of malignant lymphoma or leukemia regardless of time since diagnosis.", "labels": ["cancer"]}
+{"id": 339, "nct": "NCT03229538", "section": "inclusion", "text": "Availability and willingness of the parent/legally authorized representative to provide written informed consent", "labels": []}
+{"id": 340, "nct": "NCT00742976", "section": "exclusion", "text": "Serum creatinine > 130 micromol/l", "labels": ["kidney"]}
+{"id": 341, "nct": "NCT07523633", "section": "exclusion", "text": "Contraindications to MRI scanning (magnetic implants, pacemaker, claustrophobia, etc.).", "labels": []}
+{"id": 342, "nct": "NCT00687531", "section": "inclusion", "text": "Asthma Symptom Total daily (AM+PM) severity score at Screening Visit should be <= 2.", "labels": []}
+{"id": 343, "nct": "NCT00000586", "section": "inclusion", "text": "Men and women, ages 18 to 50, who had at least three emergency room visits or hospitalizations for sickle cell anemia during the year prior to recruitment. Patients with greater than 20 crises per year were included. A total of 295 patients had Hb ss and four had Hb SB thalassemia.", "labels": []}
+{"id": 344, "nct": "NCT01822730", "section": "exclusion", "text": "Taking antipsychotic within two weeks before.", "labels": ["medicines"]}
+{"id": 345, "nct": "NCT03658291", "section": "inclusion", "text": "The inclusion of those who confirmed not pregnant", "labels": []}
+{"id": 346, "nct": "NCT03451396", "section": "inclusion", "text": "Willingness to adhere to therapy and study visits", "labels": []}
+{"id": 347, "nct": "NCT02014363", "section": "exclusion", "text": "Renal insufficiency defined as creatinine clearance <30 mL/min", "labels": ["kidney"]}
+{"id": 348, "nct": "NCT02342444", "section": "inclusion", "text": "Age greater than 15 years", "labels": []}
+{"id": 349, "nct": "NCT01986127", "section": "exclusion", "text": "Patients with previous or actual treatment with anti-tumor necrosis factor (anti-TNF) drugs", "labels": ["medicines"]}
+{"id": 350, "nct": "NCT01068613", "section": "exclusion", "text": "Lung reduction surgery", "labels": []}
+{"id": 351, "nct": "NCT00853229", "section": "exclusion", "text": "Chronic alcohol abuse", "labels": []}
+{"id": 352, "nct": "NCT00645632", "section": "inclusion", "text": "Alkaline phosphatase < 2 times normal", "labels": []}
+{"id": 353, "nct": "NCT00762099", "section": "exclusion", "text": "Patients with chronic pain on slow-release preparations of opioid.", "labels": ["medicines"]}
+{"id": 354, "nct": "NCT00206622", "section": "inclusion", "text": "Menopause", "labels": []}
+{"id": 355, "nct": "NCT00355082", "section": "exclusion", "text": "Has had status epilepticus within the 24 weeks prior to, or during, the Baseline Phase.", "labels": []}
+{"id": 356, "nct": "NCT00446641", "section": "exclusion", "text": "Chronic liver disease (ALT > 100 or AST > 100) or chronic renal disease (creatinine > 3.0mg/dl)", "labels": ["kidney"]}
+{"id": 357, "nct": "NCT06752694", "section": "inclusion", "text": "Diffusing capacity for carbon monoxide (DLCO) corrected > 60% normal", "labels": []}
+{"id": 358, "nct": "NCT00732875", "section": "exclusion", "text": "History of lymphoproliferative disease including lymphoma or signs suggestive of possible lymphoproliferative disease, such as lymphadenopathy of unusual size or location (such as nodes in the posterior triangle of the neck, infraclavicular, epitrochlear, or periaortic areas), or splenomegaly.", "labels": ["cancer"]}
+{"id": 359, "nct": "NCT07472959", "section": "inclusion", "text": "patients aged 18 to 80 years", "labels": []}
+{"id": 360, "nct": "NCT07556991", "section": "exclusion", "text": "recurrent chronic subdural hematoma", "labels": []}
+{"id": 361, "nct": "NCT03415555", "section": "inclusion", "text": "Scheduled mitral valve replacement surgery", "labels": []}
+{"id": 362, "nct": "NCT07255820", "section": "exclusion", "text": "Acute liver disease or ALT/AST levels > 3× the upper limit of normal", "labels": []}
+{"id": 363, "nct": "NCT02301221", "section": "exclusion", "text": "Previous abdominal surgery, except cholecystectomy, appendicectomy, tubal ligation and cesarean section;", "labels": []}
+{"id": 364, "nct": "NCT05983354", "section": "exclusion", "text": "Hypersensitivity reaction to any of the study medications", "labels": []}
+{"id": 365, "nct": "NCT05916963", "section": "exclusion", "text": "Patient requiring an injection of Aminoside or Vancomycin before or during the procedure", "labels": ["medicines"]}
+{"id": 366, "nct": "NCT02158013", "section": "inclusion", "text": "Presence of a sentinel anal tag or hypertrophic papilla", "labels": []}
+{"id": 367, "nct": "NCT06088433", "section": "exclusion", "text": "Anticoagulant drugs are required for atrial fibrillation/deep vein thrombosis (including pulmonary embolism)/mechanical valve implantation;", "labels": ["medicines"]}
+{"id": 368, "nct": "NCT01481272", "section": "exclusion", "text": "Significant concurrent, uncontrolled medical condition including, but not limited to, renal, hepatic, gastrointestinal, endocrine, pulmonary, neurological, cerebral or psychiatric disease which in the opinion of the investigator may represent a risk for the patient.", "labels": ["kidney", "open_ended"]}
+{"id": 369, "nct": "NCT01823510", "section": "exclusion", "text": "Have an International Normalized Ratio (INR) known to be >1.5 within 1 week of study entry.", "labels": []}
+{"id": 370, "nct": "NCT03327116", "section": "inclusion", "text": "AD (Hanifin and Rajka criteria) moderate to severe (EASI ≥ 7.1 and SCORAD ≥ 25);", "labels": []}
+{"id": 371, "nct": "NCT02389582", "section": "inclusion", "text": "Age > 18 years old Coronary artery disease, defined as previous myocardial infarction and/or coronary angioplasty and/or Coronary Artery Bypass Graft (CABG) surgery and/or coronariography showing obstruction of at least 50 % in one of major epicardial vessels Treatment with Acetylsalicylic Acid (ASA) 100 mg/day", "labels": []}
+{"id": 372, "nct": "NCT00942448", "section": "exclusion", "text": "Patients under chronic treatment with topical or systemic analgesics/NSAIDs.", "labels": ["medicines"]}
+{"id": 373, "nct": "NCT02583191", "section": "exclusion", "text": "cirrhosis", "labels": []}
+{"id": 374, "nct": "NCT03414983", "section": "inclusion", "text": "Ability to provide adequate tissue sample", "labels": []}
+{"id": 375, "nct": "NCT01734928", "section": "exclusion", "text": "Documented progressive disease during therapy or within 60 days of the last dose of a bortezomib-containing therapy under the 1.3 mg/m^2 dose twice weekly dosing schedule.", "labels": []}
+{"id": 376, "nct": "NCT01270438", "section": "inclusion", "text": "No clinically significant peripheral vascular disease", "labels": []}
+{"id": 377, "nct": "NCT01303055", "section": "exclusion", "text": "Patients with cancer", "labels": ["cancer"]}
+{"id": 378, "nct": "NCT04608474", "section": "inclusion", "text": "Any patient with documented ASCVD or diabetes and 1 or more risk factors for ASCVD, including, but not limited to obesity, inactive lifestyle, hypertension, smoking, and family history. and an LDL >70 mg/dl (Highest-Risk Patients)", "labels": []}
+{"id": 379, "nct": "NCT00349284", "section": "exclusion", "text": "Known hypersensitivity to fibrates or ezetimibe. Pregnant or lactating women. Contra-indication to fenofibrate or ezetimibe.", "labels": []}
+{"id": 380, "nct": "NCT01673308", "section": "exclusion", "text": "Current enrollment to other clinical trial", "labels": []}
+{"id": 381, "nct": "NCT01412879", "section": "inclusion", "text": "A diagnosis of MCL must be confirmed by histopathological diagnosis including immunohistochemistry and flow cytometry documenting both of the following phenotypes:", "labels": []}
+{"id": 382, "nct": "NCT03926026", "section": "exclusion", "text": "uncontrolled systemic disease", "labels": ["open_ended"]}
+{"id": 383, "nct": "NCT06966778", "section": "exclusion", "text": "Overactive bladder or any other condition affecting bladder function.", "labels": []}
+{"id": 384, "nct": "NCT01174914", "section": "inclusion", "text": "HIV-1 infected", "labels": []}
+{"id": 385, "nct": "NCT02696564", "section": "exclusion", "text": "Known unilateral or bilateral renal artery stenosis higher than 70%", "labels": []}
+{"id": 386, "nct": "NCT03941730", "section": "exclusion", "text": "PRE-REGISTRATION CRITERIA: Other active second malignancy other than non-melanoma skin cancers within 3 years prior to pre-registration.", "labels": ["cancer"]}
+{"id": 387, "nct": "NCT03221400", "section": "inclusion", "text": "For Phase 1b patients receiving PEN-866 in combination with fluorouracil and folinic acid only:", "labels": []}
+{"id": 388, "nct": "NCT05647278", "section": "exclusion", "text": "acute upper gastrointestinal bleeding.", "labels": []}
+{"id": 389, "nct": "NCT00003116", "section": "inclusion", "text": "Not pregnant", "labels": []}
+{"id": 390, "nct": "NCT01230034", "section": "exclusion", "text": "Secondary hypertension.", "labels": []}
+{"id": 391, "nct": "NCT03426956", "section": "exclusion", "text": "Haemoglobin levels below 6,5 mM", "labels": []}
+{"id": 392, "nct": "NCT07034391", "section": "exclusion", "text": "Prior use of denosumab or any bone-modifying agents (e.g., bisphosphonates)", "labels": ["medicines"]}
+{"id": 393, "nct": "NCT02490631", "section": "inclusion", "text": "Diabetic OR", "labels": []}
+{"id": 394, "nct": "NCT03151343", "section": "inclusion", "text": "For patients on background therapy: stable dose of anti-diabetics within 30 days prior to baseline", "labels": []}
+{"id": 395, "nct": "NCT02464124", "section": "inclusion", "text": "Laboratory findings", "labels": []}
+{"id": 396, "nct": "NCT07843017", "section": "exclusion", "text": "Pregnancy**.", "labels": []}
+{"id": 397, "nct": "NCT01633944", "section": "exclusion", "text": "Moderate to severe renal impairment", "labels": ["kidney"]}
+{"id": 398, "nct": "NCT00480610", "section": "inclusion", "text": "Male or female patient of any ethnic group", "labels": []}
+{"id": 399, "nct": "NCT00236808", "section": "exclusion", "text": "Taking any medications that may affect bladder or prostate", "labels": ["medicines"]}
+{"id": 400, "nct": "NCT06798662", "section": "exclusion", "text": "Prior receipt of other invasive pain treatments, such as spinal cord stimulation.", "labels": []}
+{"id": 401, "nct": "NCT07866157", "section": "inclusion", "text": "Patients willing to participate and provide informed consent.", "labels": []}
+{"id": 402, "nct": "NCT05359341", "section": "exclusion", "text": "Elevated (more than twofold the upper limit of normal) ALT, AST and CPK.", "labels": []}
+{"id": 403, "nct": "NCT01447927", "section": "inclusion", "text": "No history of lactic acidosis", "labels": []}
+{"id": 404, "nct": "NCT01554852", "section": "inclusion", "text": "Women of child bearing potential must have a negative pregnancy test performed by a healthcare professional in accordance with the Celgene-approved process for thalidomide and lenalidomide Risk Management and Pregnancy Prevention", "labels": []}
+{"id": 405, "nct": "NCT02523040", "section": "exclusion", "text": "Known active hepatitis B (HBV) or hepatitis C (HCV) infection. Patients who are positive only for HBV surface antibody as a result of prior vaccination are eligible. Patients with a positive HBV core antibody but undetectable HBV viral load are eligible.", "labels": []}
+{"id": 406, "nct": "NCT00422903", "section": "exclusion", "text": "Uncontrolled inter-current illness including, but not limited to, ongoing or active infection, symptomatic congestive heart failure, unstable angina pectoris, cardiac arrhythmia, or psychiatric illness/social situations that would limit compliance with study requirements", "labels": ["heart", "open_ended"]}
+{"id": 407, "nct": "NCT01949116", "section": "exclusion", "text": "Active drug or alcohol use or dependence that, in the opinion of the site investigator, would interfere with adherence to study requirements", "labels": []}
+{"id": 408, "nct": "NCT04256759", "section": "exclusion", "text": "History of intrahepatic cholestasis of pregnancy", "labels": []}
+{"id": 409, "nct": "NCT01616160", "section": "inclusion", "text": "Anterior or posterior nasal drainage", "labels": []}
+{"id": 410, "nct": "NCT00599287", "section": "exclusion", "text": "Hyperthyroid", "labels": []}
+{"id": 411, "nct": "NCT00313157", "section": "exclusion", "text": "Pregnancy or lactation", "labels": []}
+{"id": 412, "nct": "NCT00743002", "section": "exclusion", "text": "Severe hypoglycemia ≤ 60 days prior to the Screening visit or currently diagnosed with having hypoglycemia unawareness", "labels": []}
+{"id": 413, "nct": "NCT05292339", "section": "inclusion", "text": "symptomatic tendinopathy or arthropathy of the shoulder, elbow, hand, or wrist who have not undergone prior surgical treatment for their condition.", "labels": []}
+{"id": 414, "nct": "NCT00482729", "section": "inclusion", "text": "Patient is a male, or a female who is unlikely to conceive", "labels": []}
+{"id": 415, "nct": "NCT00645281", "section": "exclusion", "text": "clinically significant interstitial cystitis or significant bladder pain syndrome", "labels": []}
+{"id": 416, "nct": "NCT04124705", "section": "exclusion", "text": "Current enrollment in an investigational drug or device study or participation in such a study within 60 days of entry into this study.", "labels": []}

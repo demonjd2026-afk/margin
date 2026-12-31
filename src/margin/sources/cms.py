@@ -1,14 +1,8 @@
-"""CMS Medicare Part D - who is actually *treated*.
+"""CMS Medicare Part D - used only to choose which drugs to study.
 
-The "Part D Prescribers - by Geography and Drug" dataset gives, per drug and
-per geography, the total prescription claims and the subset of those claims
-written for beneficiaries aged 65 and over. The national rows are the
-denominator Margin compares trial populations against.
-
-Caveat carried through to the interface: Part D covers Medicare, so it
-under-represents people under 65 by construction. Margin therefore uses the
-65+ *share of claims* as a lower bound on how elderly a drug's real use is,
-never as a population estimate.
+The cohort is the most-dispensed single ingredients in Part D, so no drug is
+hand-picked. Part D is *not* used to say who takes a drug: it is Medicare, so
+its users are mostly 65 or over by definition. See ``margin.sources.meps``.
 """
 from __future__ import annotations
 

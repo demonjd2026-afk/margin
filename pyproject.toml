@@ -1,9 +1,18 @@
 [project]
 name = "margin"
-version = "0.1.0"
-description = "Who takes a drug, and who was it tested on?"
-requires-python = ">=3.10"
-dependencies = []
+version = "1.0.0"
+description = "Who takes a drug, who was in its trials, and which criteria kept them out."
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn[standard]", "numpy", "onnxruntime", "tokenizers"]
+
+[project.optional-dependencies]
+build = ["pandas", "scikit-learn"]
+test = ["pytest", "httpx"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests", "src/margin"]
+addopts = "--doctest-modules"
