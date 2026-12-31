@@ -51,7 +51,7 @@ nav.tabs button:hover{color:var(--ink)}nav.tabs button.on{background:var(--btn);
 .box h3,.step h3,.s2 dt{display:flex;align-items:center;gap:14px}
 /* cover and close */
 .c1{left:80px;top:196px;width:720px}.c1 .lede{margin-top:30px;width:600px}
-.by{margin-top:30px;font-size:20px;color:var(--soft)}.by b{color:var(--ink)}
+.by{display:flex;gap:44px;margin-top:40px}.by p{display:grid;grid-template-columns:52px auto;column-gap:16px;align-items:center}.by .tile{grid-row:1/3;width:52px;height:52px}.by span{font-size:17px;line-height:1.3;color:var(--soft)}.by b{font:700 24px/1.25 Figtree,Arial,sans-serif;letter-spacing:-.015em}
 .cap{top:688px;width:300px;text-align:center}.capL{left:826px}.capR{left:1196px}
 .cap b,.cap2 b{display:block;font-size:38px;line-height:1.15;font-weight:720;color:var(--teal)}
 .cap span,.cap2 span{font-size:20px;color:var(--soft)}
@@ -158,7 +158,7 @@ html:has(.print),.print{width:1600px;height:900px;overflow:hidden}
 .print section:not(.on){display:none}
 .print [data-t]::after{display:none!important}
 .print .box,.print .at,.print tr{break-inside:avoid}
-.flow .r4{display:block}.flow .r4 li{margin-top:14px}.flow .f0{flex-wrap:wrap;justify-content:flex-start}.flow .src1{padding:14px;gap:12px}.flow .src1 .tile{width:38px;height:38px}.flow .src1 p b{font-size:18px}.flow .src1 p{font-size:16px}.flow .src1 .val{font-size:14px}.flow .src1 .val b{font-size:23px}.flow .f1{display:block}.flow .src1{margin-top:12px}.flow .f2,.flow .f3,.flow .f4{padding:20px}.flow .reads{flex-wrap:wrap}.flow .fast{margin-top:22px}
+.flow .r4{display:block}.flow .r4 li{margin-top:14px}.flow .by{flex-wrap:wrap;gap:18px 32px}.flow .f0{flex-wrap:wrap;justify-content:flex-start}.flow .src1{padding:14px;gap:12px}.flow .src1 .tile{width:38px;height:38px}.flow .src1 p b{font-size:18px}.flow .src1 p{font-size:16px}.flow .src1 .val{font-size:14px}.flow .src1 .val b{font-size:23px}.flow .f1{display:block}.flow .src1{margin-top:12px}.flow .f2,.flow .f3,.flow .f4{padding:20px}.flow .reads{flex-wrap:wrap}.flow .fast{margin-top:22px}
 .flow .tabs{position:static;transform:none;order:3;width:100%;overflow-x:auto;height:44px;scrollbar-width:none}.flow nav.tabs{gap:0}.flow nav.tabs button{padding:0 7px;font-size:14px;flex:1 0 auto;justify-content:center}.flow nav.tabs svg{display:none}
 .flow section{scroll-margin-top:118px}
 .print .tools,.flow .tools{display:none}
