@@ -1,70 +1,54 @@
-// The backdrop: a crowd seen from far away. Each dot is a person, and about one
-// in six is marigold, the share of trial participants who are 65 or over.
-// It drifts slowly, leans away from the pointer, and stops when nobody is
-// watching or when reduced motion is asked for.
+// The backdrop: cells drifting out of focus under a microscope. Pale on a light
+// page, luminous on a dark one, and always quiet enough to read over. It stops
+// when the page is hidden or reduced motion is asked for.
 
 const canvas = document.querySelector("#field");
 const ctx = canvas.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const GAP = 38;
-const PAD = 12;                 // clear space kept around open text
-let w = 0, h = 0, dots = [], colour = {}, pointer = { x: -999, y: -999 }, last = 0, frame = 0;
+let w = 0, h = 0, cells = [], sprites = [], frame = 0, last = 0;
 
+// One soft cell with a membrane and a nucleus, drawn once per colour.
+function sprite(rgb, strength) {
+  const c = document.createElement("canvas"); c.width = c.height = 400;
+  const g = c.getContext("2d"), ink = (a) => `rgb(${rgb} / ${a * strength})`;
+  const body = g.createRadialGradient(200, 200, 20, 200, 200, 190);
+  body.addColorStop(0, ink(0.16)); body.addColorStop(0.72, ink(0.26)); body.addColorStop(0.88, ink(0.62)); body.addColorStop(0.94, ink(0.3)); body.addColorStop(1, ink(0));
+  g.fillStyle = body; g.beginPath(); g.arc(200, 200, 190, 0, 7); g.fill();
+  const core = g.createRadialGradient(170, 182, 4, 170, 182, 62);
+  core.addColorStop(0, ink(0.55)); core.addColorStop(1, ink(0));
+  g.fillStyle = core; g.beginPath(); g.arc(170, 182, 62, 0, 7); g.fill();
+  return c;
+}
 function paint() {
   const css = getComputedStyle(document.documentElement);
-  colour = { young: css.getPropertyValue("--field-young"), old: css.getPropertyValue("--field-old") };
+  const get = (n) => css.getPropertyValue(n).trim(), s = +get("--cell-strength");
+  sprites = [sprite(get("--cell-a"), s), sprite(get("--cell-b"), s)];
 }
-
 function size() {
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  w = innerWidth; h = innerHeight;
-  canvas.width = w * ratio; canvas.height = h * ratio;
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
+  w = innerWidth; h = innerHeight; canvas.width = w * ratio; canvas.height = h * ratio;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  dots = [];
-  for (let y = -GAP; y < h + GAP; y += GAP) {
-    for (let x = -GAP; x < w + GAP; x += GAP) {
-      const r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-      dots.push({ x: x + r * 16, y: y + ((r * 7) % 1) * 16, r, old: r < 0.17 });
-    }
-  }
+  const n = Math.round(Math.min(26, 9 + w / 110));
+  cells = Array.from({ length: n }, (_, i) => {
+    const r = (k) => Math.abs(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
+    return { x: r(1) * w, y: r(2) * h, size: 50 + r(3) ** 2 * 250, vx: (r(4) - 0.5) * 7, vy: (r(5) - 0.5) * 6, phase: r(6) * 6, warm: i % 6 === 2 };
+  });
 }
-
 function draw(time) {
+  const t = time / 1000;
   ctx.clearRect(0, 0, w, h);
-  const t = time / 5200;
-  const text = [...document.querySelectorAll(".say h1,.say p,.title h1,.title p")]
-    .map((e) => e.getBoundingClientRect()).filter((r) => r.bottom > 0 && r.top < h);
-  for (const old of [false, true]) {
-    ctx.fillStyle = old ? colour.old : colour.young;
-    ctx.beginPath();
-    for (const d of dots) {
-      if (d.old !== old) continue;
-      const wave = Math.sin(d.x / 260 + t) + Math.cos(d.y / 210 - t * 0.8);
-      let x = d.x + wave * 9, y = d.y + Math.sin(d.x / 190 - t) * 11;
-      const dx = x - pointer.x, dy = y - pointer.y, near = Math.hypot(dx, dy);
-      if (near < 150 && near > 0) { const push = (1 - near / 150) * 20; x += dx / near * push; y += dy / near * push; }
-      if (text.some((r) => x > r.left - PAD && x < r.right + PAD && y > r.top - PAD && y < r.bottom + PAD)) continue;
-      const radius = 1 + (wave + 2) * 0.42 + (old ? 0.7 : 0);
-      ctx.moveTo(x + radius, y); ctx.arc(x, y, radius, 0, 7);
-    }
-    ctx.fill();
+  for (const c of cells) {
+    const span = c.size + 60, wrap = (v, max) => ((v + span) % (max + span * 2) + max + span * 2) % (max + span * 2) - span;
+    const x = wrap(c.x + c.vx * t, w), y = wrap(c.y + c.vy * t + Math.sin(t / 4 + c.phase) * 12 - scrollY * 0.05, h);
+    const s = c.size * (1 + Math.sin(t / 3 + c.phase) * 0.025);
+    ctx.drawImage(sprites[+c.warm], x - s / 2, y - s / 2, s, s * (1 + Math.sin(t / 5 + c.phase) * 0.03));
   }
 }
-
-function loop(time) {
-  frame = requestAnimationFrame(loop);
-  if (time - last < 32) return;             // about 30 frames a second is plenty
-  last = time; draw(time);
-}
-function start() {
-  cancelAnimationFrame(frame);
-  if (still.matches || document.hidden) draw(0); else frame = requestAnimationFrame(loop);
-}
+function loop(time) { frame = requestAnimationFrame(loop); if (time - last >= 33) { last = time; draw(time); } }
+function start() { cancelAnimationFrame(frame); draw(last); if (!still.matches && !document.hidden) frame = requestAnimationFrame(loop); }
 
 paint(); size(); start();
 addEventListener("resize", () => { size(); start(); });
-addEventListener("pointermove", (e) => { pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
 document.addEventListener("visibilitychange", start);
 still.addEventListener("change", start);
-new MutationObserver(() => { paint(); start(); })
-  .observe(document.documentElement, { attributeFilter: ["data-theme"] });
+new MutationObserver(() => { paint(); start(); }).observe(document.documentElement, { attributeFilter: ["data-theme"] });

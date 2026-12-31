@@ -60,3 +60,10 @@ def test_pages_cannot_be_framed_or_run_foreign_scripts(client):
     h = client.get("/").headers
     assert "default-src 'self'" in h["content-security-policy"]
     assert "frame-ancestors 'none'" in h["content-security-policy"]
+
+
+def test_every_page_has_a_clean_address(client):
+    for path in ("/", "/check", "/method", "/drug/atorvastatin", "/check/NCT00805311"):
+        r = client.get(path)
+        assert r.status_code == 200 and "<title>Margin" in r.text
+    assert client.get("/api/nothing-here").status_code == 404

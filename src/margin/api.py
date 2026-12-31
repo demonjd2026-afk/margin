@@ -20,6 +20,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -78,6 +79,9 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Margin", version="1.0.0", lifespan=lifespan,
               description="Who takes a drug, who was in its trials, and which criteria could exclude them.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+
+
+app.add_middleware(GZipMiddleware, minimum_size=1200)
 
 
 @app.middleware("http")
@@ -196,7 +200,12 @@ def check_protocol(draft: Draft) -> dict:
 
 
 @app.get("/", include_in_schema=False)
-def index() -> FileResponse:
+@app.get("/check", include_in_schema=False)
+@app.get("/method", include_in_schema=False)
+@app.get("/drug/{name}", include_in_schema=False)
+@app.get("/check/{nct_id}", include_in_schema=False)
+def page() -> FileResponse:
+    """Every page is the same document; the client draws the one in the path."""
     return FileResponse(WEB / "index.html")
 
 

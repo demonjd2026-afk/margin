@@ -10,3 +10,4 @@ data/meps/
 data/trials.jsonl.gz
 # Open encoder, fetched on first start.
 models/
+node_modules/

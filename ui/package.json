@@ -1,0 +1,10 @@
+{
+  "name": "margin-ui",
+  "private": true,
+  "type": "module",
+  "description": "Builds the two bundled scripts in web/vendor. Only needed when these sources change.",
+  "scripts": {
+    "build": "esbuild capsule.js motion.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outdir=../web/vendor"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "motion": "15.0.4", "three": "^0.180.0" }
+}
