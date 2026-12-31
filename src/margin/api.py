@@ -146,6 +146,8 @@ def drugs() -> list[dict]:
     keep = ("key", "name", "gap", "verdict", "trials")
     return [{**{k: d.get(k) for k in keep}, "users65": d["users"]["share65"],
              "enrolled65": (d.get("enrolled") or {}).get("share65"),
+             "users_ci": [d["users"]["lo"], d["users"]["hi"]],
+             "enrolled_ci": [d["enrolled"]["lo"], d["enrolled"]["hi"]] if d.get("enrolled") else None,
              "users": d["users"]["users"]} for d in _drugs.values()]
 
 
